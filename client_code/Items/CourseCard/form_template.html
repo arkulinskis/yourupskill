@@ -1,0 +1,11 @@
+<a href="#landing" class="yu-course">
+  <div class="yu-course-top">
+    <span class="yu-course-n" aria-hidden="true"><anvil-component type="Label" name="n" bind:text="self.item['rung']"></anvil-component></span>
+    <anvil-component type="Label" name="topic" prop:role='["yu-topic"]' bind:text="self.item['topic']"></anvil-component>
+    <anvil-component type="Label" name="badge" prop:role='["yu-badge"]' bind:text="self.item['badge']"></anvil-component>
+  </div>
+  <h3 class="yu-course-name"><anvil-component type="Label" name="name" bind:text="self.item['name']"></anvil-component></h3>
+  <anvil-component type="Label" name="line" prop:role='["yu-line"]' bind:text="self.item['line']"></anvil-component>
+  <anvil-component type="Label" name="who" prop:role='["yu-who"]' bind:text="'For: ' + self.item['who']"></anvil-component>
+  <span class="yu-course-go"><anvil-component type="Label" name="sub" prop:role='["yu-addr"]' bind:text="self.item['sub']"></anvil-component><i class="ic ic-arrow" aria-hidden="true"></i></span>
+</a>

@@ -1,0 +1,87 @@
+<anvil-form layout="YourUpskill.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="page-landing yu-landing">
+      <section class="lp-hero yu-hero">
+        <div class="ui-wrap yu-hero-in">
+          <div class="yu-hero-copy">
+            <h1>Ten practical skills. <span class="yu-h-accent">One ladder.</span></h1>
+            <p class="lp-lead">YourUpskill is a family of focused training apps: executive leadership, product, business development, AI engineering, testing, investing and more. Each course lives at its own address, so you can go straight to the one you need.</p>
+            <div class="lp-cta">
+              <anvil-component type="Button" name="browse_button" prop:text="Browse the courses" prop:role='["btn", "btn-primary", "btn-lg", "ic-arrow"]'></anvil-component>
+              <a class="ui-btn lg" href="/aiexpert">Start with AI Expert</a>
+            </div>
+            <p class="yu-hero-note">Five of the ten are completely free. Pick a rung to open that course.</p>
+          </div>
+          <nav class="yu-ladder" aria-label="All ten courses">
+            <span class="yu-rail yu-rail-l" aria-hidden="true"></span>
+            <span class="yu-rail yu-rail-r" aria-hidden="true"></span>
+            <anvil-component type="RepeatingPanel" name="ladder_panel" prop:item_template="YourUpskill.Items.Rung" prop:role='["yu-rungs"]'></anvil-component>
+          </nav>
+        </div>
+      </section>
+
+      <section class="lp-section yu-addr-section">
+        <div class="ui-wrap yu-addr">
+          <div>
+            <h2>Every course has its own address</h2>
+            <p>Type the course name in front of yourupskill.com and you're there. Short versions work too: yourupskill.com/ai, /qa, /deals or /invest send you to the right course, so they're easy to say in a talk or put on a slide.</p>
+          </div>
+          <div class="yu-addr-demo" aria-hidden="true">
+            <div class="yu-addr-line"><span class="yu-addr-from">yourupskill.com/<b>ai</b></span><i class="ic ic-arrow"></i><span class="yu-addr-to"><b>aiexpert</b>.yourupskill.com</span></div>
+            <div class="yu-addr-line"><span class="yu-addr-from">yourupskill.com/<b>deals</b></span><i class="ic ic-arrow"></i><span class="yu-addr-to"><b>dealcraft</b>.yourupskill.com</span></div>
+            <div class="yu-addr-line"><span class="yu-addr-from">yourupskill.com/<b>caf</b></span><i class="ic ic-arrow"></i><span class="yu-addr-to"><b>cafguide</b>.yourupskill.com</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section yu-list-section">
+        <div class="ui-wrap" anvil:name="courses_wrap">
+          <div class="yu-list-head">
+            <h2>The courses</h2>
+            <div class="ui-seg yu-tracks" role="group" aria-label="Show courses for">
+              <anvil-component type="Button" name="t_all" prop:text="All courses" prop:role='["seg", "on"]'></anvil-component>
+              <anvil-component type="Button" name="t_lead" prop:text="Lead and sell" prop:role='["seg"]'></anvil-component>
+              <anvil-component type="Button" name="t_tech" prop:text="Build and test" prop:role='["seg"]'></anvil-component>
+              <anvil-component type="Button" name="t_life" prop:text="Money and service" prop:role='["seg"]'></anvil-component>
+            </div>
+          </div>
+          <anvil-component type="Label" name="list_count" prop:role='["fine-print", "yu-count"]'></anvil-component>
+          <anvil-component type="RepeatingPanel" name="course_panel" prop:item_template="YourUpskill.Items.CourseCard" prop:role='["yu-courses"]'></anvil-component>
+        </div>
+      </section>
+
+      <section class="lp-section">
+        <div class="ui-wrap yu-how">
+          <h2>How the courses work</h2>
+          <dl class="yu-how-list">
+            <div><dt>Short lessons, then practice</dt><dd>Each module explains one idea, then asks you to use it: drills that come back when you are about to forget, judgement calls and worked examples.</dd></div>
+            <div><dt>Real cases, not slogans</dt><dd>The business courses work through named, sourced cases. The technical ones have labs and incident files you can poke at.</dd></div>
+            <div><dt>Certificates that say what you did</dt><dd>Several courses end in an exam and a certificate with a public check code. They are issued by the course itself, not an accredited body, and they say so.</dd></div>
+            <div><dt>Works on your phone</dt><dd>Every course runs in the browser on a phone, tablet or computer. Nothing to install.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="lp-section">
+        <div class="ui-wrap">
+          <div class="lp-head"><h2>Questions</h2></div>
+          <div class="lp-faq">
+            <details><summary>Is it free?</summary><p>Product Expert, Dealcraft, AI Expert, QA Mastery and Master Investor are free. The other courses explain on their own pages what, if anything, costs money.</p></details>
+            <details><summary>Do I need one account for everything?</summary><p>Not yet. Each course keeps its own account, because each one is its own app. Sign up inside the course you want to take.</p></details>
+            <details><summary>Is CAF Guide official?</summary><p>No. CAF Guide is an unofficial study aid and is not connected to the Canadian Armed Forces or the Department of National Defence.</p></details>
+            <details><summary>Something isn't working</summary><p>Use Submit feedback at the bottom of this page, or inside the course. Every message is read.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section">
+        <div class="ui-wrap">
+          <div class="lp-band yu-band">
+            <div><h2>Not sure where to start?</h2><p>Engineers usually start with AI Expert, product people with Product Expert, founders with Dealcraft.</p></div>
+            <a class="ui-btn lg" href="/dealcraft">Open Dealcraft</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

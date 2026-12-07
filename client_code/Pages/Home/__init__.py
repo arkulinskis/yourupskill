@@ -1,0 +1,16 @@
+from anvil import *
+
+from ._anvil_designer import HomeTemplate
+from ... import catalog, state
+
+
+class Home(HomeTemplate):
+    """#home, for signed-in people (mostly the admin): the ten courses as cards, each a link through the redirect."""
+
+    def __init__(self, args=(), **properties):
+        super().__init__(**properties)
+        state.heading(self.hello, 1)
+        me = state.me() or {}
+        first = (me.get("name") or "").split(" ")[0]
+        self.hello.text = "Your courses, %s" % first if first else "Your courses"
+        self.course_panel.items = catalog.items()

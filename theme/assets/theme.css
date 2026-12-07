@@ -1,0 +1,35 @@
+/* theme.css: Anvil puts this file in the page itself, so it applies before the app has loaded.
+   It styles Anvil's loading spinner (shown while the app starts and during server calls) as the app icon
+   (the tile shows theme/assets/icon.svg). Keep the colours in step with app.css.
+   Anvil substitutes its theme-colour tokens (percent sign, "color:", a name, percent sign) in this file,
+   so never write that pattern here. */
+html, body { background: #f4f1ea; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]), html:not([data-theme="light"]) body { background: #121513; } }
+html[data-theme="dark"], html[data-theme="dark"] body { background: #121513; }
+
+html .anvil-spinner, #loadingSpinner {
+  --anvil-spinner-size: 88px;
+  width: 88px !important; height: 88px !important; top: calc(50% - 44px); left: calc(50% - 44px);
+  border-radius: 26px !important; background: #ffffff !important; background-image: none !important; color: transparent;
+  box-shadow: 0 10px 34px rgba(22, 26, 38, .16), 0 0 0 1px rgba(22, 26, 38, .06) !important;
+  animation: app-breathe 1.4s ease-in-out infinite;
+}
+html .anvil-spinner .anvil-spinner-svg, #loadingSpinner > svg, #loadingSpinner > img { display: none !important; }
+html .anvil-spinner::after, #loadingSpinner::after {
+  content: ""; position: absolute; inset: 14px; border-radius: 16px;
+  background: url("_/theme/icon.svg") center / contain no-repeat;
+}
+/* loader:start hop brand=#1f5b45 (made by APP_MAKER/tools/loaders.py; rerun it instead of editing) */
+html .anvil-spinner, #loadingSpinner { transform-origin: 50% 100%; animation: app-hop .9s cubic-bezier(.3, 0, .4, 1) infinite; }
+html .anvil-spinner::before, #loadingSpinner::before {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: -22px; height: 10px; border-radius: 50%;
+  background: rgba(22, 26, 38, .22); filter: blur(2px); animation: app-hop-shadow .9s cubic-bezier(.3, 0, .4, 1) infinite;
+}
+@keyframes app-hop { 0%, 100% { transform: translateY(0) scale(1.1, .88); } 18%, 82% { transform: translateY(0) scale(1); } 50% { transform: translateY(-28px) scale(.95, 1.06); } }
+@keyframes app-hop-shadow { 0%, 18%, 82%, 100% { transform: translateY(0) scale(1); opacity: 1; } 50% { transform: translateY(28px) scale(.55); opacity: .5; } }
+@keyframes app-breathe { 50% { transform: scale(.94); } }
+/* loader:end */
+@media (prefers-reduced-motion: reduce) {
+  html .anvil-spinner, #loadingSpinner { animation: none; }
+  html .anvil-spinner::before, #loadingSpinner::before { animation-duration: 3s; }
+}
