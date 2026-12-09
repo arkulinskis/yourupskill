@@ -142,7 +142,7 @@ _cat = {}
 exec(compile((PROJECT / "client_code" / "catalog.py").read_text(encoding="utf-8"), "catalog", "exec"), _cat)
 assert [c["key"] for c in _cat["COURSES"]] == list(R.COURSES), "catalog.py and Redirects.py list the same courses, same order"
 assert all(R.COURSES[c["key"]][0] == c["alias"] and R.COURSES[c["key"]][1] == c["name"] for c in _cat["COURSES"])
-assert len(set(R.COURSES) | {a for a, _, _ in R.COURSES.values()}) == 20, "keys and aliases are all different"
+assert len(set(R.COURSES) | {a for a, _, _ in R.COURSES.values()}) == 2 * len(R.COURSES), "keys and aliases are all different"
 for key, (alias, name, url) in R.COURSES.items():
     for path in ("/" + key, "/" + alias):
         assert path in ENDPOINTS, path

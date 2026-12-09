@@ -19,11 +19,14 @@ COURSES = {
     "dealcraft": ("deals", "Dealcraft", "https://dealcraft.anvil.app"),
     "salesobjections": ("objections", "Sales Objections Trainer", "https://salesobjections.anvil.app"),
     "marguru": ("marketing", "Marguru", "https://marguru.anvil.app"),
+    "mrbigstage": ("speaking", "MrBigStage", "https://mrbigstage.anvil.app"),
     "aiexpert": ("ai", "AI Expert", "https://aiexpert.anvil.app"),
     "qamastery": ("qa", "QA Mastery", "https://qa-mastery.anvil.app"),
     "osinty": ("osint", "Osinty", "https://osinty.anvil.app"),
+    "jevbuddy": ("jev", "Jev Buddy", "https://jev-buddy.anvil.app"),
     "masterinvestor": ("invest", "Master Investor", "https://master-investor.anvil.app"),
     "cafguide": ("caf", "CAF Guide", "https://caf-guide.anvil.app"),
+    "businessbuddy": ("business", "Business Buddy", "https://business-buddy.anvil.app"),
 }
 MODES = ("subdomain", "anvil")
 

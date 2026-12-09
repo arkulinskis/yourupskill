@@ -6,12 +6,12 @@ description: Context, workflow and recipes for YourUpskill (folder yourupskill),
 # YourUpskill: working on the app
 
 **What it is:** the front door of the YourUpskill academy (brand made 2026-12-06; not Addanapp or Arkvital
-branding on the page itself, only the standard footer lines). Visitors see a ladder of ten courses and a course
+branding on the page itself, only the standard footer lines). Visitors see a ladder of thirteen courses and a course
 list; every course link goes to `/<key>` (server route, 302) which counts the visit in `clicks` and sends them to
 `https://<key>.yourupskill.com/`, or to the course's .anvil.app address when Admin -> Courses is set to that.
-Accounts exist only for the admin. The ten courses are separate apps (keys in APP_MAKER/apps.json: csuitecoach,
+Accounts exist only for the admin. The thirteen courses are separate apps (keys in APP_MAKER/apps.json: csuitecoach,
 productexpert, dealcraft, salesobjections, marguru, aiexpert, qamastery, osinty, masterinvestor, guild = CAF Guide,
-subdomain `cafguide`).
+subdomain `cafguide`, mrbigstage, jevbuddy, businessbuddy; the last three added 2026-12-09).
 
 **Where it lives:**
 - Folder `C:\Users\arkvi\Documents\CLAUDE\yourupskill\` = the git clone of **github.com/arkulinskis/yourupskill**, branch `master`.

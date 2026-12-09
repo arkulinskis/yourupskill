@@ -1,4 +1,4 @@
-"""The ten YourUpskill courses, in ladder order (the landing's ladder and course list draw from this).
+"""The thirteen YourUpskill courses, in ladder order (the landing's ladder and course list draw from this).
 
 Each course is its own Anvil app on its own subdomain: https://<key>.yourupskill.com. Short addresses on the hub
 (yourupskill.com/<key> and yourupskill.com/<alias>) are answered by server_code/Redirects.py, which keeps the same
@@ -35,6 +35,10 @@ COURSES = [
      "topic": "Marketing with AI",
      "line": "Copy-ready AI prompts for ads, Maps, SEO and content, in agency order.",
      "who": "Small business owners who do their own marketing"},
+    {"key": "mrbigstage", "alias": "speaking", "name": "MrBigStage", "track": "lead", "free": False,
+     "topic": "Public speaking",
+     "line": "Rehearse on a VR or on-screen stage and get coached on pace, pauses and eye contact.",
+     "who": "Anyone with a talk, pitch, toast or interview coming up"},
     {"key": "aiexpert", "alias": "ai", "name": "AI Expert", "track": "tech", "free": True,
      "topic": "AI engineering",
      "line": "RAG, agents, evals, security and LLMOps, with labs and incident files.",
@@ -47,6 +51,10 @@ COURSES = [
      "topic": "Open-source intelligence",
      "line": "OSINT the way investigators use it: lessons, fictional case files, a field kit.",
      "who": "Hobbyists and aspiring private investigators"},
+    {"key": "jevbuddy", "alias": "jev", "name": "Jev Buddy", "track": "tech", "free": True,
+     "topic": "AI decision models",
+     "line": "Typed answers with calibrated probabilities: code, use cases, a playground and costs.",
+     "who": "Developers building routing and decision steps"},
     {"key": "masterinvestor", "alias": "invest", "name": "Master Investor", "track": "life", "free": True,
      "topic": "Investing",
      "line": "From first fund to quant: valuation, DCF, risk, trading and backtesting.",
@@ -55,6 +63,10 @@ COURSES = [
      "topic": "Canadian Armed Forces",
      "line": "Unofficial flashcards on ranks, structure, training, history and acronyms.",
      "who": "Recruits, applicants and the curious"},
+    {"key": "businessbuddy", "alias": "business", "name": "Business Buddy", "track": "life", "free": True,
+     "topic": "Starting a small business",
+     "line": "Permits, taxes, real costs and a launch plan for a small business in Montréal.",
+     "who": "People opening a one- or two-person business in Montréal"},
 ]
 
 

@@ -36,15 +36,15 @@
   try {
     // ---- landing (visitors)
     await page('#landing', () => $('.lp-hero'), 'landing');
-    await until(() => $$('.yu-rung').length === 10, 'ten rungs on the ladder');
+    await until(() => $$('.yu-rung').length === 13, 'thirteen rungs on the ladder');
     ok($$('.yu-rung').every((a) => /^\/[a-z]+$/.test(a.getAttribute('href'))), 'landing: every rung links through the hub redirect (/key)');
     ok($('.yu-rung[href="/dealcraft"]') && /dealcraft/.test($('.yu-rung[href="/dealcraft"]').textContent), 'landing: a rung shows its subdomain');
-    ok($$('.yu-course').length === 10 && /10 courses/.test($('.anvil-role-yu-count').textContent), 'landing: ten course cards');
+    ok($$('.yu-course').length === 13 && /13 courses/.test($('.anvil-role-yu-count').textContent), 'landing: thirteen course cards');
     await click('.yu-tracks button', 'Build and test');
-    await until(() => $$('.yu-course').length === 3, 'filtered to three');
-    ok(/3 courses/.test($('.anvil-role-yu-count').textContent) && $('.yu-course[href="/qamastery"]'), 'landing: track filter shows the three technical courses');
+    await until(() => $$('.yu-course').length === 4, 'filtered to four');
+    ok(/4 courses/.test($('.anvil-role-yu-count').textContent) && $('.yu-course[href="/qamastery"]'), 'landing: track filter shows the four technical courses');
     await click('.yu-tracks button', 'All courses');
-    await until(() => $$('.yu-course').length === 10, 'all again');
+    await until(() => $$('.yu-course').length === 13, 'all again');
     ok(true, 'landing: All courses brings back the full list');
     const res = await fetch('/ai', { redirect: 'manual' });
     ok(res.type === 'opaqueredirect' || res.status === 302, 'redirect: /ai answers with a redirect');
@@ -68,8 +68,8 @@
     ok($('.anvil-role-avatar button') && /FT/.test($('.anvil-role-avatar button').textContent), 'header: account button with initials');
 
     // ---- home: the course cards for signed-in people
-    await page('#home', () => $$('.yu-course').length === 10, 'home');
-    ok($('.yu-course[href="/cafguide"]'), 'home: the ten courses as links through the redirect');
+    await page('#home', () => $$('.yu-course').length === 13, 'home');
+    ok($('.yu-course[href="/cafguide"]'), 'home: the thirteen courses as links through the redirect');
 
     // ---- profile: change the name
     await page('#profile', () => $('.pf-grid'), 'profile');

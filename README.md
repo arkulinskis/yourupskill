@@ -1,6 +1,6 @@
 # YourUpskill
 
-The front door of the YourUpskill academy (yourupskill.com): one page that lists the ten training courses and sends
+The front door of the YourUpskill academy (yourupskill.com): one page that lists the thirteen training courses and sends
 visitors to each course's own subdomain (`<key>.yourupskill.com`). Each course is its own Anvil app; this one is the hub
 and the redirector. Built on [Anvil](https://anvil.works) as native
 Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPanels).
@@ -11,7 +11,7 @@ Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPane
 ## What it does
 
 **Visitors**
-- Landing: a ladder of the ten courses (hero; each rung shows the course's subdomain and opens it), a short-address
+- Landing: a ladder of the thirteen courses (hero; each rung shows the course's subdomain and opens it), a short-address
   explainer, the course list with track filters (Lead and sell, Build and test, Money and service), how the courses
   work, FAQ.
 - Short addresses: `yourupskill.com/<key>` and `yourupskill.com/<alias>` answer with a 302 to
@@ -25,11 +25,14 @@ Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPane
 | Dealcraft | dealcraft.yourupskill.com | /deals | dealcraft.anvil.app |
 | Sales Objections Trainer | salesobjections.yourupskill.com | /objections | salesobjections.anvil.app |
 | Marguru | marguru.yourupskill.com | /marketing | marguru.anvil.app |
+| MrBigStage | mrbigstage.yourupskill.com | /speaking | mrbigstage.anvil.app |
 | AI Expert | aiexpert.yourupskill.com | /ai | aiexpert.anvil.app |
 | QA Mastery | qamastery.yourupskill.com | /qa | qa-mastery.anvil.app |
 | Osinty | osinty.yourupskill.com | /osint | osinty.anvil.app |
+| Jev Buddy | jevbuddy.yourupskill.com | /jev | jev-buddy.anvil.app |
 | Master Investor | masterinvestor.yourupskill.com | /invest | master-investor.anvil.app |
 | CAF Guide | cafguide.yourupskill.com | /caf | caf-guide.anvil.app |
+| Business Buddy | businessbuddy.yourupskill.com | /business | business-buddy.anvil.app |
 
 **Admins**
 - Admin -> Courses: visits per course (last 30 days, all time; one row per course per day in table `clicks`, no
@@ -85,7 +88,7 @@ git push origin master                   # deploy
 ## Project layout
 
 ```
-client_code/    catalog.py (the ten courses), startup.py, router.py, state.py, auth.py, legal.py; Layouts/Shell, Pages/*, Components/*, Items/*, Dialogs/*
+client_code/    catalog.py (the thirteen courses), startup.py, router.py, state.py, auth.py, legal.py; Layouts/Shell, Pages/*, Components/*, Items/*, Dialogs/*
 server_code/    common.py, Redirects.py (routes + visit counts), Accounts.py, Admin.py, DemoData.py, Feedback.py, SchemaCheck.py, legal_server.py
 theme/assets/   app.css, icons.css (generated), app-kit.js, theme.css (spinner), icon.svg + PNG icons
 tools/          check.py, assets.py, build_icons.py, make_icons.py, ui_test.py + ui/, live/drive.mjs, testing/

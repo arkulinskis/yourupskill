@@ -6,7 +6,7 @@ from ... import catalog, state
 
 
 class Landing(LandingTemplate):
-    """#landing, the hub's front page: the ladder of ten courses (hero), short addresses, the course list with track
+    """#landing, the hub's front page: the ladder of thirteen courses (hero), short addresses, the course list with track
     filters, how the courses work, FAQ. Every course link goes through the hub's redirect (/<key>), never straight to
     the subdomain, so visits are counted and an admin can point them at the .anvil.app addresses while a subdomain
     isn't connected yet."""
