@@ -15,9 +15,9 @@ except ImportError:  # seo.py imports this file outside Anvil to render previews
 
 SEO = {
  "name": "YourUpskill",
- "title": "YourUpskill: ten practical training courses, one address each",
- "tagline": "Ten practical skills. One ladder.",
- "description": "Ten focused training courses, from AI engineering, QA and product to business development, investing and the CAF, each at its own address.",
+ "title": "YourUpskill: 13 practical courses, one address each",
+ "tagline": "Thirteen practical skills. One ladder.",
+ "description": "Thirteen focused training courses, from leadership, sales, speaking and AI engineering to investing and starting a business, each at its own address.",
  "keywords": [
   "online training courses",
   "free professional courses",
@@ -28,26 +28,28 @@ SEO = {
   "investing course for beginners",
   "OSINT course",
   "executive leadership training",
-  "sales objection handling training"
+  "sales objection handling training",
+  "public speaking practice",
+  "how to start a business in Montreal"
  ],
  "type": "Service",
  "category": "EducationalApplication",
  "audience": "Professionals and learners who want a focused, practical course: engineers, product people, founders, salespeople, testers, investors and CAF applicants",
  "about": [
-  "YourUpskill is the home of ten focused training apps. C-Suite Coach covers executive leadership, Product Expert product leadership, Dealcraft business development, Sales Objections Trainer objection handling with 1,000 voiced buyer objections, and Marguru marketing with copy-ready AI prompts. AI Expert teaches AI engineering, QA Mastery testing and quality, and Osinty open-source intelligence. Master Investor teaches investing from first fund to quant, and CAF Guide is an unofficial study aid for the Canadian Armed Forces.",
-  "Every course lives at its own address on yourupskill.com, for example aiexpert.yourupskill.com or dealcraft.yourupskill.com, and short links such as yourupskill.com/ai or yourupskill.com/deals lead to the right course. Product Expert, Dealcraft, AI Expert, QA Mastery and Master Investor are free; each course explains on its own pages what, if anything, costs money."
+  "YourUpskill is the home of ten focused training apps. C-Suite Coach covers executive leadership, Product Expert product leadership, Dealcraft business development, Sales Objections Trainer objection handling with 1,000 voiced buyer objections, Marguru marketing with copy-ready AI prompts, and MrBigStage public speaking on a VR or on-screen stage. AI Expert teaches AI engineering, QA Mastery testing and quality, Osinty open-source intelligence, and Jev Buddy the Jev AI decision model. Master Investor teaches investing from first fund to quant, Business Buddy how to open a small business in Montréal, and CAF Guide is an unofficial study aid for the Canadian Armed Forces.",
+  "Every course lives at its own address on yourupskill.com, for example aiexpert.yourupskill.com or dealcraft.yourupskill.com, and short links such as yourupskill.com/ai or yourupskill.com/deals lead to the right course. Product Expert, Dealcraft, AI Expert, QA Mastery, Jev Buddy, Master Investor and Business Buddy are free; each course explains on its own pages what, if anything, costs money."
  ],
  "features": [
-  "Ten courses on one ladder, each at its own subdomain",
+  "Thirteen courses on one ladder, each at its own subdomain",
   "Short links: yourupskill.com/ai, /qa, /deals, /invest and more",
   "Course list filtered by track: lead and sell, build and test, money and service",
-  "Five completely free courses",
+  "Seven completely free courses",
   "Works in the browser on phone, tablet or computer"
  ],
  "faq": [
   [
    "Is YourUpskill free?",
-   "Product Expert, Dealcraft, AI Expert, QA Mastery and Master Investor are free. The other courses explain on their own pages what, if anything, costs money."
+   "Product Expert, Dealcraft, AI Expert, QA Mastery, Jev Buddy, Master Investor and Business Buddy are free. The other courses explain on their own pages what, if anything, costs money."
   ],
   [
    "Do I need one account for everything?",
@@ -60,7 +62,7 @@ SEO = {
  ],
  "free": True,
  "site": "https://yourupskill.com",
- "updated": "2026-12-06",
+ "updated": "2026-12-09",
  "icon": "icon-512.png",
  "colors": {
   "bg": "#f4f1ea",
