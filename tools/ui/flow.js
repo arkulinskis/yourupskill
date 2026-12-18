@@ -35,21 +35,23 @@
 
   try {
     // ---- landing (visitors)
-    await page('#landing', () => $('.lp-hero'), 'landing');
-    await until(() => $$('.yu-rung').length === 17, 'seventeen rungs on the ladder');
-    ok($$('.yu-rung').every((a) => /^\/[a-z]+$/.test(a.getAttribute('href'))), 'landing: every rung links through the hub redirect (/key)');
-    ok($('.yu-rung[href="/dealcraft"]') && /dealcraft/.test($('.yu-rung[href="/dealcraft"]').textContent), 'landing: a rung shows its subdomain');
-    ok(/parapeet\.com/.test($('.yu-rung[href="/parapeet"]').textContent), 'landing: an own-domain rung shows its domain');
-    ok($$('.yu-course').length === 17 && /17 courses/.test($('.anvil-role-yu-count').textContent), 'landing: seventeen course cards');
-    await click('.yu-tracks button', 'Build and test');
-    await until(() => $$('.yu-course').length === 4, 'filtered to four');
-    ok(/4 courses/.test($('.anvil-role-yu-count').textContent) && $('.yu-course[href="/qamastery"]'), 'landing: track filter shows the four technical courses');
-    await click('.yu-tracks button', 'Speak, sing and cook');
-    await until(() => $$('.yu-course').length === 4 && $('.yu-course[href="/topameal"]'), 'filtered to the everyday four');
-    ok(/topameal\.com/.test($('.yu-course[href="/topameal"]').textContent), 'landing: an own-domain card shows its domain');
-    await click('.yu-tracks button', 'All courses');
-    await until(() => $$('.yu-course').length === 17, 'all again');
-    ok(true, 'landing: All courses brings back the full list');
+    await page('#landing', () => $('.jr-hero'), 'landing');
+    await until(() => $$('.jr-stop').length === 17, 'seventeen stops on the journey');
+    ok($$('.jr-stop').every((a) => /^\/[a-z]+$/.test(a.getAttribute('href'))), 'landing: every stop links through the hub redirect (/key)');
+    ok(/powerpipes/.test($$('.jr-stop')[0].getAttribute('href')) && /csuitecoach/.test($$('.jr-stop')[16].getAttribute('href')), 'landing: the journey starts with everyday life and ends in the boardroom');
+    ok($$('.jr-stop').every((a) => /Free for now/.test(a.textContent)), 'landing: every course says free for now');
+    ok(/parapeet\.com/.test($('.jr-stop[href="/parapeet"]').textContent), 'landing: an own-domain stop shows its domain');
+    ok($$('.jr-leg').length === 5 && $$('.jr-pips button').length === 5, 'landing: four legs + arrival, five outfit pips');
+    ok(/great career/.test($('.jr-col').textContent) && /More stops are on the way/.test($('.jr-col').textContent), 'landing: career + personal life, more courses coming');
+    ok(!/\brid(e|er|ers|ing)\b/i.test($('.jr').textContent), 'landing: journey wording, never riding');
+    await until(() => document.documentElement.classList.contains('jr-on') && window.YUJourney, 'the journey engine runs');
+    await until(() => /say hi|could not load|needs WebGL/i.test($('.jr-load').textContent), 'the 3D travellers load (or say why not)', 60000);
+    say('info 3D: ' + $('.jr-load').textContent);
+    $('[data-jump="free"]').click();
+    await until(() => Math.abs($('[data-anchor="free"]').getBoundingClientRect().top) < innerHeight, 'Why start now jumps to the free sign');
+    await until(() => $$('.jr-pips button.on').length >= 4, 'scrolling down upgrades the outfit');
+    ok(true, 'landing: jump button scrolls and the outfit dock follows the scroll');
+    scrollTo(0, 0);
     const res = await fetch('/ai', { redirect: 'manual' });
     ok(res.type === 'opaqueredirect' || res.status === 302, 'redirect: /ai answers with a redirect');
     ok($('.ui-header .ui-btn.primary'), 'landing: Courses button in the header');

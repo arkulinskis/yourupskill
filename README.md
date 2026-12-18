@@ -12,33 +12,37 @@ Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPane
 ## What it does
 
 **Visitors**
-- Landing: a ladder of the seventeen courses (hero; each rung shows the course's subdomain or own domain and opens it), a
-  short-address explainer, the course list with track filters (Lead and sell, Build and test, Money and service; Speak,
-  sing and cook for the four practice apps added 2026-12-18: PowerPipes, Parapeet, Spoken Miles, Topameal), how the courses
-  work, FAQ.
+- Landing, "The Journey" (2026-12-18, Sunset colours, always dark): the seventeen courses as stops on four legs,
+  everyday life first and the boardroom last (Speak, sing and cook; Money and service; Build and test; Lead and sell),
+  while two 3D travellers on a glowing platform change outfits as you scroll: onesies, weekend tees, smart casual,
+  office wear, suits. They wave after each change and when clicked ("Say hi"). Copy: every course is free for now
+  (prices may come later), for a great career and a good life, more courses on the way. Also a "pick your difficulty"
+  table, FAQ and an outfit dock with five pips that jump to each leg. Every stop links through the hub redirect.
+  The 3D: theme/assets/journey3d.js + bundled three.js 0.170 + ten models yu-<guy|girl>-<1..5>.glb (about 2.7 MB each,
+  only the current and next outfit load), made in Blender by blender-studio/ride/build.py.
 - Short addresses: `yourupskill.com/<key>` and `yourupskill.com/<alias>` answer with a 302 to
   `https://<key>.yourupskill.com/`, or `https://<own domain>/` for own-domain courses (server routes in `server_code/Redirects.py`). `yourupskill.com/#<key or alias>`
   works too (router.py hands it to the server route).
 
 | Course | Address | Alias | .anvil.app fallback |
 |---|---|---|---|
-| C-Suite Coach | csuitecoach.yourupskill.com | /csuite | csuite-coach.anvil.app |
+| PowerPipes | powerpipes.yourupskill.com | /sing | powerpipes.anvil.app |
+| Parapeet | parapeet.com (own domain) | /phrases | none, always the domain |
+| Spoken Miles (key sayback) | spokenmiles.com (own domain) | /drive | none, always the domain |
+| Topameal | topameal.com (own domain) | /dinner | none, always the domain |
+| Master Investor | masterinvestor.yourupskill.com | /invest | master-investor.anvil.app |
+| Business Buddy | businessbuddy.yourupskill.com | /business | business-buddy.anvil.app |
+| CAF Guide | cafguide.yourupskill.com | /caf | caf-guide.anvil.app |
+| AI Expert | aiexpert.yourupskill.com | /ai | aiexpert.anvil.app |
+| QA Mastery | qamastery.yourupskill.com | /qa | qa-mastery.anvil.app |
+| Jev Buddy | jevbuddy.yourupskill.com | /jev | jev-buddy.anvil.app |
+| Osinty | osinty.yourupskill.com | /osint | osinty.anvil.app |
 | Product Expert | productexpert.yourupskill.com | /product | productexpert.anvil.app |
 | Dealcraft | dealcraft.yourupskill.com | /deals | dealcraft.anvil.app |
 | Sales Objections Trainer | salesobjections.yourupskill.com | /objections | salesobjections.anvil.app |
 | Marguru | marguru.yourupskill.com | /marketing | marguru.anvil.app |
 | MrBigStage | mrbigstage.yourupskill.com | /speaking | mrbigstage.anvil.app |
-| AI Expert | aiexpert.yourupskill.com | /ai | aiexpert.anvil.app |
-| QA Mastery | qamastery.yourupskill.com | /qa | qa-mastery.anvil.app |
-| Osinty | osinty.yourupskill.com | /osint | osinty.anvil.app |
-| Jev Buddy | jevbuddy.yourupskill.com | /jev | jev-buddy.anvil.app |
-| Master Investor | masterinvestor.yourupskill.com | /invest | master-investor.anvil.app |
-| CAF Guide | cafguide.yourupskill.com | /caf | caf-guide.anvil.app |
-| Business Buddy | businessbuddy.yourupskill.com | /business | business-buddy.anvil.app |
-| PowerPipes | powerpipes.yourupskill.com | /sing | powerpipes.anvil.app |
-| Parapeet | parapeet.com (own domain) | /phrases | none, always the domain |
-| Spoken Miles (key sayback) | spokenmiles.com (own domain) | /drive | none, always the domain |
-| Topameal | topameal.com (own domain) | /dinner | none, always the domain |
+| C-Suite Coach | csuitecoach.yourupskill.com | /csuite | csuite-coach.anvil.app |
 
 **Admins**
 - Admin -> Courses: visits per course (last 30 days, all time; one row per course per day in table `clicks`, no
@@ -47,7 +51,7 @@ Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPane
   always go to their domain, whatever the switch says.
 - The template's admin tabs: overview, feedback inbox (old), users, demo data (demo people only).
 
-**Adding a course:** add it to `client_code/catalog.py` (COURSES, ladder order) AND `server_code/Redirects.py`
+**Adding a course:** add it to `client_code/catalog.py` (COURSES, journey order; `"free": True` while everything is free) AND `server_code/Redirects.py`
 (COURSES: alias, name, own domain or None, .anvil.app address or None), same order; the server test fails if they
 differ. A course on a subdomain: `"home": None` in catalog.py, a Cloudflare A record for the subdomain and the custom
 domain in that course's Anvil app. A course that keeps its own domain: `"home": "<domain>"` in catalog.py and the

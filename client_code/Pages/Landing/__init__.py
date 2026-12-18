@@ -1,51 +1,34 @@
 from anvil import *
 import anvil.js
+from anvil.js import window
 
 from ._anvil_designer import LandingTemplate
-from ... import catalog, state
+from ... import catalog
+
+# the four legs of the journey, everyday life first and the boardroom last (each a RepeatingPanel of Stop cards)
+LEGS = (("every_panel", "everyday"), ("money_panel", "life"), ("build_panel", "tech"), ("lead_panel", "lead"))
 
 
 class Landing(LandingTemplate):
-    """#landing, the hub's front page: the ladder of seventeen courses (hero), short addresses, the course list with track
-    filters, how the courses work, FAQ. Every course link goes through the hub's redirect (/<key>), never straight to
-    the subdomain or own domain, so visits are counted and an admin can point them at the .anvil.app addresses while a subdomain
-    isn't connected yet."""
+    """#landing, the hub's front page: "The Journey". Seventeen courses as stops on four legs, while two 3D travellers
+    on a glowing platform change outfits as you scroll (onesies -> weekend tees -> smart casual -> office wear -> suits).
+    The 3D, the scroll stages, the outfit dock and the in-page jump buttons are the JavaScript engine
+    theme/assets/journey3d.js (window.YUJourney); this Form fills the stops and starts/stops the engine. Every course
+    link goes through the hub's redirect (/<key>) so visits are counted."""
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
-        self.ladder_panel.items = catalog.items()
-        self._segs = {"all": self.t_all, "lead": self.t_lead, "tech": self.t_tech, "life": self.t_life,
-                      "everyday": self.t_everyday}
-        self._show("all")
+        for name, track in LEGS:
+            getattr(self, name).items = catalog.items(track)
 
-    def _show(self, track):
-        rows = catalog.items(track)
-        self.course_panel.items = rows
-        self.list_count.text = state.plural(len(rows), "course")
-        for key, btn in self._segs.items():
-            btn.role = ["seg", "on"] if key == track else ["seg"]
-            state.set_control_attr(btn, "aria-pressed", "true" if key == track else "false")
+    @handle("", "show")
+    def form_show(self, **event_args):
+        engine = getattr(window, "YUJourney", None)
+        if engine:
+            engine.start(anvil.js.get_dom_node(self.root))
 
-    @handle("t_all", "click")
-    def t_all_click(self, **event_args):
-        self._show("all")
-
-    @handle("t_lead", "click")
-    def t_lead_click(self, **event_args):
-        self._show("lead")
-
-    @handle("t_tech", "click")
-    def t_tech_click(self, **event_args):
-        self._show("tech")
-
-    @handle("t_life", "click")
-    def t_life_click(self, **event_args):
-        self._show("life")
-
-    @handle("t_everyday", "click")
-    def t_everyday_click(self, **event_args):
-        self._show("everyday")
-
-    @handle("browse_button", "click")
-    def browse_button_click(self, **event_args):
-        anvil.js.get_dom_node(self.courses_wrap).scrollIntoView({"behavior": "smooth", "block": "start"})
+    @handle("", "hide")
+    def form_hide(self, **event_args):
+        engine = getattr(window, "YUJourney", None)
+        if engine:
+            engine.stop()

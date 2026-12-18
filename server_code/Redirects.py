@@ -16,23 +16,23 @@ from . import common as C
 DOMAIN = "yourupskill.com"
 # key: (alias, name, own domain or None, the course's .anvil.app address or None)
 COURSES = {
-    "csuitecoach": ("csuite", "C-Suite Coach", None, "https://csuite-coach.anvil.app"),
+    "powerpipes": ("sing", "PowerPipes", None, "https://powerpipes.anvil.app"),
+    "parapeet": ("phrases", "Parapeet", "parapeet.com", None),
+    "sayback": ("drive", "Spoken Miles", "spokenmiles.com", None),
+    "topameal": ("dinner", "Topameal", "topameal.com", None),
+    "masterinvestor": ("invest", "Master Investor", None, "https://master-investor.anvil.app"),
+    "businessbuddy": ("business", "Business Buddy", None, "https://business-buddy.anvil.app"),
+    "cafguide": ("caf", "CAF Guide", None, "https://caf-guide.anvil.app"),
+    "aiexpert": ("ai", "AI Expert", None, "https://aiexpert.anvil.app"),
+    "qamastery": ("qa", "QA Mastery", None, "https://qa-mastery.anvil.app"),
+    "jevbuddy": ("jev", "Jev Buddy", None, "https://jev-buddy.anvil.app"),
+    "osinty": ("osint", "Osinty", None, "https://osinty.anvil.app"),
     "productexpert": ("product", "Product Expert", None, "https://productexpert.anvil.app"),
     "dealcraft": ("deals", "Dealcraft", None, "https://dealcraft.anvil.app"),
     "salesobjections": ("objections", "Sales Objections Trainer", None, "https://salesobjections.anvil.app"),
     "marguru": ("marketing", "Marguru", None, "https://marguru.anvil.app"),
     "mrbigstage": ("speaking", "MrBigStage", None, "https://mrbigstage.anvil.app"),
-    "aiexpert": ("ai", "AI Expert", None, "https://aiexpert.anvil.app"),
-    "qamastery": ("qa", "QA Mastery", None, "https://qa-mastery.anvil.app"),
-    "osinty": ("osint", "Osinty", None, "https://osinty.anvil.app"),
-    "jevbuddy": ("jev", "Jev Buddy", None, "https://jev-buddy.anvil.app"),
-    "masterinvestor": ("invest", "Master Investor", None, "https://master-investor.anvil.app"),
-    "cafguide": ("caf", "CAF Guide", None, "https://caf-guide.anvil.app"),
-    "businessbuddy": ("business", "Business Buddy", None, "https://business-buddy.anvil.app"),
-    "powerpipes": ("sing", "PowerPipes", None, "https://powerpipes.anvil.app"),
-    "parapeet": ("phrases", "Parapeet", "parapeet.com", None),
-    "sayback": ("drive", "Spoken Miles", "spokenmiles.com", None),
-    "topameal": ("dinner", "Topameal", "topameal.com", None),
+    "csuitecoach": ("csuite", "C-Suite Coach", None, "https://csuite-coach.anvil.app"),
 }
 MODES = ("subdomain", "anvil")
 

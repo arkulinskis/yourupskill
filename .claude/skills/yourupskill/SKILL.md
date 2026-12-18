@@ -26,7 +26,15 @@ Spoken Miles, topameal (own domains), added 2026-12-18 on the track "Speak, sing
 **What the user wants:** the "Field manual" direction: paper #f4f1ea, ink #1b1f1c, deep green #1f5b45 (brand),
 brass #e0a526 (decoration only: rung numbers, rails; never text on paper), dark bg #121513; Bricolage Grotesque for
 headings and UI, Source Serif 4 for reading text; 6px radius, hairlines, one soft shadow; the landing's one authored
-moment is the ladder's rungs climbing into place (`yu-climb`, staggered by `--i`). Subdomains use the app names
+moment was the ladder's rungs climbing into place. **Since 2026-12-18 the landing is "The Journey"** (the user's
+pick from three layouts and five colour moods): Sunset palette (bg #1D1320, panel #281A2D, amber #FFB454, coral #FF8A7A,
+lilac #C9A7FF, gold #FFD166, mint #8FE3C8 for Speak, sing and cook), Chakra Petch headings + JetBrains Mono tags,
+always dark; two 3D travellers with light-brown skin (racially ambiguous, user's wish), "same adults, outfits only":
+onesie + pacifier -> weekend tees -> smart casual -> office wear -> suits as the visitor scrolls the four legs
+(everyday life first, boardroom last). Copy rules from the user: call it a **journey**, never "ride/riding" (babies);
+every course is **free for now** and may not stay free (true: a Stripe gate is coming later), say so as gentle urgency;
+it is for a great career AND personal life; more courses are on the way. Other pages keep the Field manual look.
+Subdomains use the app names
 (user's choice), short aliases are extra. Claude assumes
 details and builds; Claude deploys. Mobile-first: every page must fit 390 px. Light and dark.
 
@@ -58,12 +66,15 @@ client_code/
   auth.py                  sign in / up / reset / Continue with Google / sign out
   legal.py                 Privacy & Terms (installed from APP_MAKER/legal-kit; don't edit here)
   Layouts/Shell            header + account menu + footer + phone tab bar; slot "content"; refresh(page)
-  Pages/                   Landing, Auth, Home (EXAMPLE), Profile, Admin (overview, feedback, users, demo data)
+  Pages/                   Landing (The Journey), Auth, Home (EXAMPLE), Profile, Admin (overview, feedback, users, demo data)
   Components/              custom components (Initials = the example); wrap any JS engine here
-  Items/                   RepeatingPanel item templates: NavLink, ItemCard (EXAMPLE), FeedbackRow, UserRow
+  Items/                   RepeatingPanel item templates: Stop (a journey course card), CourseCard (#home), NavLink, FeedbackRow, UserRow
   Dialogs/                 dialog Forms for alert(): AddItem (EXAMPLE)
 server_code/               common.py (C.*), Accounts, Admin, DemoData, Feedback, ExampleItems (EXAMPLE), SchemaCheck
-theme/assets/              app.css (tokens + pages + the role layer), icons.css (generated), app-kit.js, theme.css
+theme/assets/              journey3d.js (the landing's engine: window.YUJourney.start(root)/stop(); scroll stages, dock,
+                           jump buttons, three.js scene) + three.module.min.js, GLTFLoader.js, BufferGeometryUtils.js,
+                           RoomEnvironment.js (three 0.170, imports rewritten to ./ files) + yu-guy-1..5.glb, yu-girl-1..5.glb
+                           app.css (tokens + pages + the role layer; Journey block at the end), icons.css (generated), app-kit.js, theme.css
                            (loading spinner), icon.svg + PNGs (tools/make_icons.py)
 tools/                     check.py, assets.py, build_icons.py, make_icons.py, ui_test.py + ui/, live/drive.mjs, testing/
 ```
@@ -166,3 +177,14 @@ Sign-up keeps the tick box (`legal.consent_field()` in Pages/Auth). Feedback = P
 - Client and server modules share ONE Python package: a server module can't have the same name as a client
   package or module (server `Items.py` + client `Items/` = "Cannot resolve imported module"). The template's example
   server module is `ExampleItems.py` for that reason.
+- **The Journey (landing):** the engine sets `html.jr-on` while the landing shows, which turns the Shell's tokens to
+  Sunset (header, menu, footer); Landing's `hide` event calls `YUJourney.stop()`, which removes it and frees the GPU.
+  In-page links are buttons (`data-jump="every|free"` -> `data-anchor`, `data-go="1..5"` -> that stage's section),
+  never `href="#x"` (the router would treat #x as a page). New outfits: edit LOOKS in blender-studio/ride/build.py,
+  `blender -b -P ride/build.py -- guy|girl 1-5 --shot`, `python ride/shrink.py ride/out/*.glb`, copy to
+  theme/assets/yu-<char>-<n>.glb and bump `MODELS_V` in journey3d.js (browsers cache the models).
+- **tools/assets.py rewrites all of anvil.yaml** (PyYAML re-dumps the inline `{order: 0, width: 200}` maps as blocks)
+  when a hash changes: harmless but a 300-line diff. To keep diffs small, update the `?v=` values by hand
+  (sha1 of the file, first 10 hex); check.py's "asset hashes" step confirms them.
+- **Tests and WebGL:** tools/live/drive.mjs launches Chrome with SwiftShader (`--use-angle=swiftshader
+  --enable-unsafe-swiftshader`, not `--disable-gpu`), so flow.js sees the travellers load ("Click the travellers to say hi").
