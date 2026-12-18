@@ -2,6 +2,9 @@
    The page's scroll stages (data-stage on sections), progress bar, outfit dock, jump buttons (data-jump -> data-anchor)
    and the 3D scene: two travellers on a glowing platform whose outfits change per stage (theme/assets/yu-<guy|girl>-<1..5>.glb,
    made by blender-studio/ride/build.py), a striped sunset sun, floating shapes, sparks and a burst on each change.
+   The mocap idle is calmed in the browser (tidyClip: calmest frame, a third of the motion, smoothed, half speed, upright).
+   Each course card (.jr-stop[data-key]) gets a small 3D shape beside it (makeProp); click it and it is tossed onto the
+   platform at the travellers' feet, where it stays for the visit.
    three.js 0.170 is bundled in theme/assets (three.module.min.js + GLTFLoader, BufferGeometryUtils, RoomEnvironment). */
 (function () {
   'use strict';
@@ -38,6 +41,7 @@
       const max = document.documentElement.scrollHeight - innerHeight;
       trip.scroll = max > 0 ? Math.min(1, scrollY / max) : 0;
       if (xp) xp.style.transform = 'scaleX(' + trip.scroll + ')';
+      root.style.setProperty('--jr-scrim', String(Math.max(0, 1 - scrollY / (innerHeight * 0.7))));   // phones: overlay only behind the hero
       const y = innerHeight * 0.55; let s = 1;
       for (const el of secs) if (el.getBoundingClientRect().top < y) s = +el.dataset.stage;
       setStage(s);
@@ -143,6 +147,40 @@
         burstM.color.setHex(c); burstT = 0;
       };
 
+      // course shapes: one floats beside each course card; click it and it lands at the travellers' feet
+      const props = [], plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -2.6), hitP = new THREE.Vector3();
+      const TRACK_COL = { everyday: 0x8FE3C8, life: 0xFFD166, tech: 0xC9A7FF, lead: 0xFF8A7A };
+      let hover = null;
+      $$('.jr-stop[data-key]').forEach((card, i) => {
+        const obj = makeProp(THREE, card.dataset.key, TRACK_COL[card.dataset.track] || 0xFFB454);
+        const box = new THREE.Box3().setFromObject(obj);
+        obj.add(new THREE.Mesh(new THREE.SphereGeometry(0.7, 8, 6), new THREE.MeshBasicMaterial({ visible: false })));   // generous click target
+        const p = { card, obj, i, tossed: false, foot: -box.min.y, ph: i * 1.7, s: 1 };
+        obj.userData.prop = p; obj.visible = false;
+        obj.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+        S.add(obj); props.push(p);
+      });
+      let landed = 0;
+      const spot = n => {   // in front of and between the travellers' feet, filling outwards
+        const a = ((n * 0.618) % 1 - 0.5) * 2.6, r = 0.42 + (n % 4) * 0.2;
+        return new THREE.Vector3(Math.sin(a) * r, 0, 0.25 + Math.cos(a) * r * 0.7);
+      };
+      const toss = p => {
+        p.tossed = true; const o = p.obj;
+        const from = o.position.clone(), s0 = o.scale.x, local = spot(landed++), s1 = 0.22;
+        const to = stage.localToWorld(local.clone());
+        const ry = o.rotation.y % (Math.PI * 2), spin = Math.PI * 2 - ry + (p.i % 5 - 2) * 0.25;
+        tween(o, 1.15, (q, k) => {
+          const e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+          q.position.lerpVectors(from, to, e); q.position.y += Math.sin(Math.PI * k) * 1.1 + p.foot * s1 * e;
+          q.scale.setScalar(s0 + (s1 - s0) * e); q.rotation.set(Math.sin(Math.PI * k) * 0.6, ry + spin * e, 0);
+        }, q => {
+          stage.attach(q); q.position.set(local.x, p.foot * s1, local.z); q.rotation.set(0, (p.i % 5 - 2) * 0.25, 0);   // face the viewer
+          tween(q, 0.45, (w, k) => { w.position.y = p.foot * s1 + Math.abs(Math.sin(Math.PI * 2 * k)) * 0.06 * (1 - k); });
+          wave(local.x < 0 ? 'guy' : 'girl');
+        });
+      };
+
       // the travellers
       const loader = new GLTFLoader(), cache = {}, got = {};
       const PLACE = { guy: [-0.45, 0.18], girl: [0.45, -0.18] };
@@ -158,24 +196,27 @@
         const id = c + '_' + s;
         return cache[id] || (cache[id] = new Promise((res, rej) => loader.load(base + 'yu-' + c + '-' + s + '.glb?v=' + MODELS_V, g => {
           g.scene.traverse(o => { if (o.isMesh) { o.frustumCulled = false; if (o.material) o.material.envMapIntensity = 0.6; } });
-          const mixer = new THREE.AnimationMixer(g.scene);
           const clip = re => g.animations.find(a => re.test(a.name));
-          const idle = mixer.clipAction(clip(/idle/i) || g.animations[0]);
-          const wv = clip(/wave/i), wave = wv && mixer.clipAction(wv);
-          if (wave) { wave.setLoop(THREE.LoopOnce, 1); wave.clampWhenFinished = false; }
-          mixer.addEventListener('finished', e => { if (e.action === wave) { idle.reset().fadeIn(0.35).play(); wave.fadeOut(0.35); } });
+          // the mocap idle leans and gestures: settle it on its calmest frame, keep a third of the motion, smooth it, stand it up
+          const idleClip = tidyClip(THREE, g.scene, clip(/idle/i) || g.animations[0], { amp: 0.3, rad: 7, calm: true, loop: true });
+          const wv = clip(/wave/i), waveClip = wv && tidyClip(THREE, g.scene, wv, { amp: 1, rad: 2 });
+          const mixer = new THREE.AnimationMixer(g.scene);
+          const idle = mixer.clipAction(idleClip); idle.timeScale = 0.5;
+          const wave = waveClip && mixer.clipAction(waveClip);
+          if (wave) { wave.setLoop(THREE.LoopOnce, 1); wave.clampWhenFinished = false; wave.timeScale = 0.8; }
+          mixer.addEventListener('finished', e => { if (e.action === wave) { idle.reset().fadeIn(0.8).play(); wave.fadeOut(0.8); } });
           g.rig = { mixer, idle, wave };
           res(g);
         }, e => { got[id] = [e.loaded, e.total]; showProgress(); }, err => { delete cache[id]; rej(err); })));
       };
       const tweens = [];
       const tween = (o, d, fn, done) => tweens.push({ o, t: 0, d: reduce ? 0.0001 : d, fn, done });
-      const outBack = x => 1 + 2.70158 * (x - 1) ** 3 + 1.70158 * (x - 1) ** 2;
+      const easeOut = x => 1 - (1 - x) ** 3;
       const wave = only => {
         for (const k in live) {
           if (only && k !== only) continue;
           const r = live[k].rig; if (!r.wave) continue;
-          r.wave.reset().fadeIn(0.3).play(); r.idle.fadeOut(0.3);
+          r.wave.reset().fadeIn(0.6).play(); r.idle.fadeOut(0.6);
         }
       };
       const timers = [];
@@ -188,24 +229,34 @@
         if (old === g) return;
         live[c] = g;
         const h = hold[c];
-        if (old) tween(old.scene, 0.28, (o, k) => { o.scale.setScalar(Math.max(0.001, 1 - k)); o.rotation.y = k * Math.PI; }, o => { if (live[c] !== old) h.remove(o); });
+        if (old) tween(old.scene, 0.45, (o, k) => { o.scale.setScalar(Math.max(0.001, 1 - k * k)); }, o => { if (live[c] !== old) h.remove(o); });
         g.scene.scale.setScalar(old ? 0.001 : 1); g.scene.rotation.y = 0;
         h.add(g.scene);
         g.rig.idle.reset().play();
         if (old) later(() => {
           if (live[c] !== g) return;
-          tween(g.scene, 0.7, (o, k) => { o.scale.setScalar(Math.max(0.001, outBack(k))); o.rotation.y = (1 - k) * -Math.PI * 2; });
+          tween(g.scene, 0.9, (o, k) => { o.scale.setScalar(Math.max(0.001, easeOut(k))); });
           if (c === 'guy') burst(STAGE_COL[s]);
           if (!reduce && s > 1) later(() => live[c] === g && wave(c), c === 'guy' ? 750 : 1050);
         }, reduce ? 0 : 260);
-        if (!firstDone && live.guy && live.girl) { firstDone = true; if (loadEl) loadEl.textContent = 'Click the travellers to say hi'; }
+        if (!firstDone && live.guy && live.girl) { firstDone = true; if (loadEl) loadEl.textContent = 'Click a course\u2019s shape to toss it over'; }
       };
       const go = s => { show('guy', s); show('girl', s); if (s < 5) { load('guy', s + 1).catch(() => {}); load('girl', s + 1).catch(() => {}); } };
       trip.subs.push(go);
       go(trip.stage || 1);
       const hi = $('.jr-hi');
       if (hi) on(hi, 'click', () => wave());
-      on(cv, 'click', () => wave());
+      const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+      const pick = e => {
+        ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+        ray.setFromCamera(ndc, cam);
+        const hit = ray.intersectObjects(props.filter(p => !p.tossed && p.obj.visible).map(p => p.obj), true)[0];
+        if (!hit) return null;
+        let o = hit.object; while (o && !o.userData.prop) o = o.parent;
+        return o && o.userData.prop;
+      };
+      on(cv, 'click', e => { const p = pick(e); if (p) toss(p); else wave(); });
+      on(cv, 'pointermove', e => { hover = pick(e); cv.style.cursor = hover ? 'grab' : 'pointer'; }, { passive: true });
 
       // camera: travellers on the right on wide screens, low and centred on phones
       const camBase = new THREE.Vector3(), look = new THREE.Vector3();
@@ -232,12 +283,27 @@
         const m = reduce ? 0 : 1;
         cam.position.set(camBase.x + mouse.x * 0.5 * m, camBase.y - mouse.y * 0.25 * m, camBase.z);
         cam.lookAt(look);
-        stage.rotation.y = Math.sin(sc * Math.PI * 2) * 0.12 * m;
-        ring1.rotation.z = t * 0.2 * m; ring2.rotation.z = -t * (firstDone ? 0.35 : 2.5) * m;
+        stage.rotation.y = Math.sin(sc * Math.PI * 2) * 0.06 * m;
+        cam.updateMatrixWorld();
+        const wide = innerWidth >= 900;
+        for (const p of props) {
+          if (p.tossed) continue;
+          const r = p.card.getBoundingClientRect();
+          const show = r.bottom > 70 && r.top < innerHeight - 40;
+          p.obj.visible = show; if (!show) continue;
+          ndc.set((r.right + (wide ? 74 : 30)) / innerWidth * 2 - 1, -((r.top + Math.min(r.height / 2, 96)) / innerHeight) * 2 + 1);
+          ray.setFromCamera(ndc, cam);
+          if (!ray.ray.intersectPlane(plane, hitP)) continue;
+          p.s += ((hover === p ? 1.18 : 1) - p.s) * Math.min(1, dt * 6);
+          p.obj.position.copy(hitP); p.obj.position.y += Math.sin(t * 0.7 + p.ph) * 0.03 * m;
+          p.obj.rotation.set(Math.sin(t * 0.4 + p.ph) * 0.12 * m, t * 0.35 * m + p.ph, 0);
+          p.obj.scale.setScalar((wide ? 0.3 : 0.4) * p.s);
+        }
+        ring1.rotation.z = t * 0.2 * m; ring2.rotation.z = -t * (firstDone ? 0.2 : 1.5) * m;
         sunU.t.value = t * m; sun.position.y = 2.6 - sc * 1.6;
         for (const s of shapes) {
           const u = s.userData;
-          s.rotation.x = t * u.sp * m + u.ph; s.rotation.y = t * u.sp * 0.7 * m;
+          s.rotation.x = t * u.sp * 0.4 * m + u.ph; s.rotation.y = t * u.sp * 0.3 * m;
           const y = u.y + sc * u.k * 6 + Math.sin(t * 0.6 + u.ph) * 0.12 * m;
           s.position.y = ((y + 1.5) % 8 + 8) % 8 - 1.5;
         }
@@ -271,5 +337,108 @@
         document.documentElement.classList.remove('jr-on');
       }
     };
+  }
+
+  /* Rework a mocap clip: optional calm base frame (hands low, feet close, upright), motion kept at o.amp around it,
+     Gaussian-smoothed over o.rad frames, and the whole body turned so the head sits over the feet (one fixed
+     correction for the clip, feet kept at their height). Returns a new AnimationClip; the GLB's own clip is untouched. */
+  function tidyClip(THREE, root, clip, o) {
+    const bone = re => { let b = null; root.traverse(x => { if (!b && x.isBone && re.test(x.name)) b = x; }); return b; };
+    const hips = bone(/hips$/i), head = bone(/head$/i), lf = bone(/leftfoot$/i), rf = bone(/rightfoot$/i), lh = bone(/lefthand$/i), rh = bone(/righthand$/i);
+    const tr = clip.tracks.map(t => { const n = THREE.PropertyBinding.parseTrackName(t.name); return { t, obj: root.getObjectByName(n.nodeName), prop: n.propertyName }; })
+      .filter(x => x.obj && x.obj[x.prop] && x.obj[x.prop].fromArray);
+    const at = (x, time) => Array.from(x.t.createInterpolant().evaluate(time));
+    const pose = vals => { tr.forEach((x, i) => x.obj[x.prop].fromArray(vals[i])); root.updateMatrixWorld(true); };
+    const W = (b, v = new THREE.Vector3()) => b.getWorldPosition(v);
+    const lean = () => { const f = W(lf).add(W(rf)).multiplyScalar(.5), h = W(head); return Math.hypot(h.x - f.x, h.z - f.z); };
+    let t0 = 0;
+    if (o.calm && hips && head && lf && rf && lh && rh) {
+      let best = 1e9;
+      for (let k = 0; k < 60; k++) {
+        const time = clip.duration * k / 60; pose(tr.map(x => at(x, time)));
+        const sc = W(lh).y + W(rh).y + 3 * lean() + 0.8 * W(lf).distanceTo(W(rf));
+        if (sc < best) { best = sc; t0 = time; }
+      }
+    }
+    const base = tr.map(x => at(x, t0));
+    const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), qs = new THREE.Quaternion();
+    const sig = Math.max(1, o.rad / 2);
+    const tracks = tr.map((x, ti) => {
+      const src = x.t.values, n = x.t.times.length, sz = src.length / n, out = new Float32Array(src.length), isQ = sz === 4;
+      for (let i = 0; i < n; i++) {
+        const acc = [0, 0, 0, 0]; let wsum = 0;
+        for (let d = -o.rad; d <= o.rad; d++) {
+          let j = i + d; j = o.loop ? (j % n + n) % n : Math.min(n - 1, Math.max(0, j));
+          const w = Math.exp(-d * d / (2 * sig * sig)); let flip = 1;
+          if (isQ) { let dot = 0; for (let c = 0; c < 4; c++) dot += src[j * 4 + c] * src[i * 4 + c]; if (dot < 0) flip = -1; }
+          for (let c = 0; c < sz; c++) acc[c] += src[j * sz + c] * w * flip;
+          wsum += w;
+        }
+        if (isQ) {
+          qs.set(acc[0], acc[1], acc[2], acc[3]).normalize();
+          qa.fromArray(base[ti]); qa.slerp(qs, o.amp).toArray(out, i * 4);
+        } else for (let c = 0; c < sz; c++) out[i * sz + c] = base[ti][c] + (acc[c] / wsum - base[ti][c]) * o.amp;
+      }
+      return { x, out, sz };
+    });
+    const first = () => tracks.map(k => Array.from(k.out.slice(0, k.sz)));
+    if (hips && head && lf && rf) {
+      pose(first());
+      const f = W(lf).add(W(rf)).multiplyScalar(.5), footY0 = Math.min(W(lf).y, W(rf).y);
+      const dir = W(head).sub(f).normalize();
+      const qW = new THREE.Quaternion().setFromUnitVectors(dir, new THREE.Vector3(0, 1, 0));
+      const qp = hips.parent.getWorldQuaternion(new THREE.Quaternion());
+      const qc = qp.clone().invert().multiply(qW).multiply(qp);
+      const hq = tracks.find(k => k.x.obj === hips && k.x.prop === 'quaternion');
+      if (hq) for (let i = 0; i < hq.out.length; i += 4) qb.fromArray(hq.out, i).premultiply(qc).toArray(hq.out, i);
+      pose(first());
+      const dy = footY0 - Math.min(W(lf).y, W(rf).y);
+      const hp = tracks.find(k => k.x.obj === hips && k.x.prop === 'position');
+      if (hp && Math.abs(dy) > 1e-5) {
+        const p0 = hips.parent.worldToLocal(W(hips)), d = hips.parent.worldToLocal(W(hips).add(new THREE.Vector3(0, dy, 0))).sub(p0);
+        for (let i = 0; i < hp.out.length; i += 3) { hp.out[i] += d.x; hp.out[i + 1] += d.y; hp.out[i + 2] += d.z; }
+      }
+    }
+    const made = tracks.map(k => new k.x.t.constructor(k.x.t.name, Array.from(k.x.t.times), Array.from(k.out)));
+    return new THREE.AnimationClip(clip.name, clip.duration, made);
+  }
+
+  /* A small low-poly object for each course, about one unit tall, centred on its origin. */
+  function makeProp(THREE, key, accent) {
+    const g = new THREE.Group();
+    const mat = c => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.15, roughness: 0.4, metalness: 0.2, flatShading: true });
+    const A = mat(accent), Wh = mat(0xFBEFEA), D = mat(0x3A2A40), G = mat(0xFFC94A), M = mat(0xB8B2C8), Gl = mat(0xBFE3FF);
+    const add = (geo, m, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); g.add(o); return o; };
+    const C = (rt, rb, h, s = 16) => new THREE.CylinderGeometry(rt, rb, h, s), B = (w, h, d) => new THREE.BoxGeometry(w, h, d), Sp = (r, s = 14) => new THREE.SphereGeometry(r, s, Math.round(s * 0.7));
+    const star = (r1, r2, depth) => { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const r = i % 2 ? r2 : r1, a = i * Math.PI / 5 + Math.PI / 2; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); } return new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false }).translate(0, 0, -depth / 2); };
+    switch (key) {
+      case 'powerpipes': add(Sp(0.26), M, 0, 0.75); add(C(0.11, 0.07, 0.6), D, 0, 0.3); add(C(0.17, 0.17, 0.08), A, 0, 0.55); break; // microphone
+      case 'parapeet': add(Sp(0.42), Wh, 0, 0.55).scale.set(1.2, 0.8, 0.5); add(new THREE.ConeGeometry(0.12, 0.3, 8), Wh, -0.25, 0.18, 0, 0, 0, 0.6);
+        [-0.2, 0, 0.2].forEach(x => add(Sp(0.06), A, x, 0.55, 0.2)); break; // speech bubble
+      case 'sayback': add(B(0.9, 0.25, 0.45), A, 0, 0.3); add(B(0.5, 0.22, 0.42), Wh, -0.05, 0.53);
+        [[-0.28, 0.24], [0.28, 0.24], [-0.28, -0.24], [0.28, -0.24]].forEach(([x, z]) => add(C(0.12, 0.12, 0.08), D, x, 0.12, z, Math.PI / 2)); break; // car
+      case 'topameal': add(C(0.42, 0.36, 0.12, 20), D, 0, 0.06); add(B(0.5, 0.06, 0.08), D, 0.65, 0.1); add(C(0.2, 0.2, 0.03), Wh, 0, 0.13); add(Sp(0.08), G, 0.02, 0.15); break; // pan + egg
+      case 'masterinvestor': [0, 1, 2, 3].forEach(i => add(C(0.32, 0.32, 0.1, 20), G, (i % 2) * 0.04, 0.05 + i * 0.11)); add(C(0.32, 0.32, 0.1, 20), A, -0.5, 0.05); break; // coins
+      case 'businessbuddy': add(B(0.7, 0.5, 0.5), Wh, 0, 0.25); add(C(0.01, 0.55, 0.35, 4), A, 0, 0.67, 0, 0, Math.PI / 4); add(B(0.22, 0.3, 0.02), D, 0, 0.15, 0.26); break; // shop
+      case 'cafguide': add(star(0.4, 0.17, 0.12), G, 0, 0.42); add(B(0.16, 0.3, 0.04), A, -0.12, 0.85, 0, 0, 0, 0.3); add(B(0.16, 0.3, 0.04), A, 0.12, 0.85, 0, 0, 0, -0.3); break; // medal
+      case 'aiexpert': add(B(0.7, 0.12, 0.7), D, 0, 0.12); add(B(0.32, 0.05, 0.32), A, 0, 0.2);
+        for (let i = -2; i <= 2; i++) { add(B(0.05, 0.05, 0.16), M, i * 0.13, 0.1, 0.42); add(B(0.05, 0.05, 0.16), M, i * 0.13, 0.1, -0.42); } break; // chip
+      case 'qamastery': add(Sp(0.3), A, 0, 0.3).scale.set(1, 0.8, 1.35); add(Sp(0.16), D, 0, 0.35, 0.42);
+        [-1, 1].forEach(s => [-0.2, 0, 0.2].forEach(z => add(C(0.025, 0.025, 0.4, 6), D, s * 0.3, 0.18, z, 0, 0, s * 1.1))); break; // bug
+      case 'jevbuddy': add(B(0.6, 0.6, 0.6), Wh, 0, 0.3, 0, 0, 0.4); [[0, 0.61, 0], [0.12, 0.61, 0.12], [-0.12, 0.61, -0.12]].forEach(([x, y, z]) => add(Sp(0.06), D, x, y, z)); break; // die
+      case 'osinty': add(new THREE.TorusGeometry(0.3, 0.06, 10, 28), A, 0, 0.6); add(C(0.28, 0.28, 0.02, 24), Gl, 0, 0.6, 0, Math.PI / 2); add(C(0.06, 0.07, 0.45, 8), D, 0.32, 0.18, 0, 0, 0, 0.7); break; // magnifier
+      case 'productexpert': add(C(0.18, 0.2, 0.6), Wh, 0, 0.45); add(new THREE.ConeGeometry(0.18, 0.3, 16), A, 0, 0.9); add(Sp(0.07), Gl, 0, 0.55, 0.17);
+        [0, 1, 2].forEach(i => add(B(0.04, 0.2, 0.2), A, Math.sin(i * 2.09) * 0.2, 0.2, Math.cos(i * 2.09) * 0.2, 0, i * 2.09, 0)); break; // rocket
+      case 'dealcraft': add(B(0.75, 0.5, 0.25), A, 0, 0.25); add(new THREE.TorusGeometry(0.12, 0.035, 8, 16, Math.PI), D, 0, 0.5); add(B(0.75, 0.04, 0.26), D, 0, 0.32); break; // briefcase
+      case 'salesobjections': { const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(0.38, 0.2, 0.36, 0.75); s.lineTo(-0.36, 0.75); s.quadraticCurveTo(-0.38, 0.2, 0, 0);
+        add(new THREE.ExtrudeGeometry(s, { depth: 0.12, bevelEnabled: false }), A, 0, 0, -0.06); add(star(0.15, 0.07, 0.04), Wh, 0, 0.42, 0.08); break; } // shield
+      case 'marguru': add(C(0.32, 0.1, 0.6, 16), A, 0, 0.45, 0, 0, 0, Math.PI / 2); add(B(0.08, 0.3, 0.08), D, -0.1, 0.15); add(C(0.33, 0.33, 0.04, 16), Wh, 0.31, 0.45, 0, 0, 0, Math.PI / 2); break; // megaphone
+      case 'mrbigstage': add(C(0.2, 0.32, 0.75, 4), D, 0, 0.375, 0, 0, Math.PI / 4); add(B(0.55, 0.05, 0.35), A, 0, 0.78, 0, 0.3); add(Sp(0.06), M, 0, 0.95, -0.1); break; // lectern
+      case 'csuitecoach': add(C(0.35, 0.35, 0.25, 20), G, 0, 0.12); for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5; add(new THREE.ConeGeometry(0.09, 0.3, 6), G, Math.sin(a) * 0.3, 0.38, Math.cos(a) * 0.3); add(Sp(0.05), A, Math.sin(a) * 0.36, 0.14, Math.cos(a) * 0.36); } break; // crown
+      default: add(new THREE.IcosahedronGeometry(0.4), A, 0, 0.4);
+    }
+    const c = new THREE.Box3().setFromObject(g).getCenter(new THREE.Vector3());   // centre it, so the click target sits on the anchor
+    g.children.forEach(ch => ch.position.sub(c));
+    return g;
   }
 })();

@@ -1,7 +1,7 @@
 <anvil-form layout="YourUpskill.Layouts.Shell">
   <anvil-block slot="content">
     <div class="page-landing jr" anvil:name="root">
-      <canvas class="jr-gl" role="img" aria-label="Two 3D travellers on a glowing platform. Their outfits change as you scroll. Click them to make them wave."></canvas>
+      <canvas class="jr-gl" role="img" aria-label="Two 3D travellers on a glowing platform. Their outfits change as you scroll. Click the shape beside a course to toss it to their feet."></canvas>
       <div class="jr-scrim" aria-hidden="true"></div>
       <div class="jr-xp" aria-hidden="true"><i></i></div>
 
@@ -12,16 +12,14 @@
           <p class="jr-tags"><span>17 courses</span><span>All free for now</span><span>More on the way</span></p>
           <div class="jr-ctas">
             <button type="button" class="jr-btn" data-jump="every">Start the journey</button>
-            <button type="button" class="jr-ghost" data-jump="free">Why start now</button>
           </div>
           <p class="jr-now"><b>Every course is free right now.</b> That may change as the academy grows, so start while it costs nothing.</p>
-          <p class="jr-hint">Our two travellers start out in onesies. Scroll and watch each new skill upgrade their wardrobe.</p>
+          <p class="jr-hint">Our two travellers start out in onesies. Scroll and watch each new skill upgrade their wardrobe, and click the shape beside a course to toss it to them.</p>
         </section>
 
         <section class="jr-leg" data-stage="2" data-anchor="every">
           <div class="jr-gap"></div>
           <h2 class="jr-pill t-everyday">Leg 1 · Speak, sing and cook</h2>
-          <aside class="jr-sign"><span class="jr-tag">Work and life</span><h3>For a great career and a good life</h3><p>Lead, sell and build with AI at work. Invest, speak a new language, sing in tune and sort out dinner at home. One journey covers both.</p></aside>
           <anvil-component type="RepeatingPanel" name="every_panel" prop:item_template="YourUpskill.Items.Stop" prop:role='["jr-stops"]'></anvil-component>
         </section>
 
@@ -29,26 +27,32 @@
           <div class="jr-gap"></div>
           <h2 class="jr-pill t-life">Leg 2 · Money and service</h2>
           <anvil-component type="RepeatingPanel" name="money_panel" prop:item_template="YourUpskill.Items.Stop" prop:role='["jr-stops"]'></anvil-component>
-          <aside class="jr-sign"><span class="jr-tag">Platform 1</span><h3>One idea per lesson</h3><p>Each lesson teaches one thing, then asks you to use it. Short enough for a coffee break.</p></aside>
         </section>
 
         <section class="jr-leg" data-stage="4">
           <div class="jr-gap"></div>
           <h2 class="jr-pill t-tech">Leg 3 · Build and test</h2>
           <anvil-component type="RepeatingPanel" name="build_panel" prop:item_template="YourUpskill.Items.Stop" prop:role='["jr-stops"]'></anvil-component>
-          <aside class="jr-sign"><span class="jr-tag">Platform 2</span><h3>Drills respawn</h3><p>Practice comes back right before you would forget it. Less re-reading, more remembering.</p></aside>
         </section>
 
         <section class="jr-leg" data-stage="5">
           <div class="jr-gap"></div>
           <h2 class="jr-pill t-lead">Leg 4 · Lead and sell</h2>
           <anvil-component type="RepeatingPanel" name="lead_panel" prop:item_template="YourUpskill.Items.Stop" prop:role='["jr-stops"]'></anvil-component>
-          <aside class="jr-sign" data-anchor="free"><span class="jr-tag">Free for now</span><h3>All 17 courses are free today</h3><p>No card, no trial clock. Prices may come later as the academy grows, so the best time to start is now.</p></aside>
         </section>
 
         <section class="jr-leg jr-arrive" data-stage="5">
-          <aside class="jr-sign"><span class="jr-tag">Coming soon</span><h3>More stops are on the way</h3><p>New courses join the journey as they are built. Start one today and you will see the next ones appear here.</p></aside>
-          <aside class="jr-sign"><span class="jr-tag">Platform 3</span><h3>Nothing to install</h3><p>Every course runs in the browser on a phone, tablet or computer. Several end in a certificate with a public check code, issued by the course itself.</p></aside>
+          <div class="jr-panel jr-how">
+            <h3>How it works</h3>
+            <ul>
+              <li><b>Work and life</b><span>Lead, sell and build with AI at work. Invest, speak a new language, sing in tune and sort out dinner at home.</span></li>
+              <li><b>One idea per lesson</b><span>Each lesson teaches one thing, then asks you to use it. Short enough for a coffee break.</span></li>
+              <li><b>Drills come back</b><span>Practice returns right before you would forget it. Less re-reading, more remembering.</span></li>
+              <li><b>Nothing to install</b><span>Every course runs in the browser on a phone, tablet or computer. Several end in a certificate with a public check code.</span></li>
+              <li><b>Free for now</b><span>No card, no trial clock. Prices may come later as the academy grows, so the best time to start is now.</span></li>
+              <li><b>More stops coming</b><span>New courses join the journey as they are built.</span></li>
+            </ul>
+          </div>
           <div class="jr-panel">
             <h3>Pick your difficulty</h3>
             <div class="jr-scroll"><table>

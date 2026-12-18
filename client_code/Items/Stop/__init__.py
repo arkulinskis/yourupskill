@@ -12,5 +12,7 @@ class Stop(StopTemplate):
     def __init__(self, **properties):
         super().__init__(**properties)
         state.set_attr(self, "href", self.item["go"])
+        state.set_attr(self, "data-key", self.item["key"])      # the landing's 3D engine floats this course's shape beside the card
+        state.set_attr(self, "data-track", self.item["track"])
         self.badge.visible = bool(self.item.get("badge"))
         self.classes.add("t-" + self.item["track"])
