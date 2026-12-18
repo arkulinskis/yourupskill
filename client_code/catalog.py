@@ -1,7 +1,7 @@
-"""The seventeen YourUpskill courses, in journey order: everyday life first, the boardroom last (the landing's journey
+"""The eighteen YourUpskill courses, in journey order: everyday life first, the boardroom last (the landing's journey
 and the course lists draw from this). Every course is free for now ("free": True); the Stripe gate comes later.
 
-Each course is its own Anvil app. Fourteen live on a yourupskill.com subdomain (https://<key>.yourupskill.com); three
+Each course is its own Anvil app. Fifteen live on a yourupskill.com subdomain (https://<key>.yourupskill.com); three
 keep the domain they already had (parapeet.com, spokenmiles.com, topameal.com), and the hub lists that domain. Short
 addresses on the hub (yourupskill.com/<key> and yourupskill.com/<alias>) are answered by server_code/Redirects.py,
 which keeps the same keys, aliases and domains: tools/testing/test_server.py fails if the two lists drift apart.
@@ -11,7 +11,7 @@ DOMAIN = "yourupskill.com"
 
 TRACKS = [
     ("all", "All courses"),
-    ("everyday", "Speak, sing and cook"),
+    ("everyday", "Speak, sing, cook and love"),
     ("life", "Money and service"),
     ("tech", "Build and test"),
     ("lead", "Lead and sell"),
@@ -35,6 +35,10 @@ COURSES = [
      "topic": "Weeknight dinners",
      "line": "A week of one-pan dinners over rice, pasta or potatoes, with one shopping list.",
      "who": "Busy people tired of deciding what's for dinner"},
+    {"key": "twoinlove", "alias": "love", "name": "Twoinlove", "track": "everyday", "free": True, "home": None,
+     "topic": "Relationships",
+     "line": "Untangle what keeps going wrong, box old hurts, and grow together with small weekly habits.",
+     "who": "Adults 25 and over in any kind of couple"},
     {"key": "masterinvestor", "alias": "invest", "name": "Master Investor", "track": "life", "free": True, "home": None,
      "topic": "Investing",
      "line": "From first fund to quant: valuation, DCF, risk, trading and backtesting.",

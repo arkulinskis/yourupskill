@@ -158,7 +158,8 @@ assert T.clicks.get(course="dealcraft")["n"] == 1 and T.clicks.get(course="aiexp
 assert ENDPOINTS["/sing"]().headers["Location"] == "https://powerpipes.yourupskill.com/"
 assert ENDPOINTS["/drive"]().headers["Location"] == "https://spokenmiles.com/", "own-domain courses go to their domain"
 assert ENDPOINTS["/topameal"]().headers["Location"] == "https://topameal.com/"
-for k in ("powerpipes", "sayback", "topameal"):
+assert ENDPOINTS["/love"]().headers["Location"] == "https://twoinlove.yourupskill.com/"
+for k in ("powerpipes", "sayback", "topameal", "twoinlove"):
     T.clicks.get(course=k).delete()
 ENDPOINTS["/deals"]()
 assert T.clicks.get(course="dealcraft")["n"] == 2 and len(T.clicks.search()) == 2, "one row per course per day"

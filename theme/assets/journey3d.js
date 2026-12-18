@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   const MODELS_V = '2';
-  const STAGES = [['Onesies', 'day one'], ['Weekend tees', 'speak, sing and cook'], ['Smart casual', 'money and service'], ['Office wear', 'build and test'], ['Suits', 'lead and sell']];
+  const STAGES = [['Onesies', 'day one'], ['Weekend tees', 'speak, sing, cook and love'], ['Smart casual', 'money and service'], ['Office wear', 'build and test'], ['Suits', 'lead and sell']];
   let run = null;
 
   function start(root) { stop(); if (root) run = makeRun(root); }
@@ -186,7 +186,7 @@
       const gotEl = $('.jr-got');
       const toss = p => {
         p.tossed = true; const o = p.obj;
-        if (gotEl) gotEl.textContent = landed + 1 === 1 ? '1 of 17 collected so far.' : (landed + 1) + ' of ' + props.length + ' collected so far.';
+        if (gotEl) gotEl.textContent = landed + 1 === 1 ? '1 of ' + props.length + ' collected so far.' : (landed + 1) + ' of ' + props.length + ' collected so far.';
         p.card.classList.add('jr-taken');
         const from = o.position.clone(), s0 = o.scale.x, local = spot(landed++), s1 = 0.22;
         const to = stage.localToWorld(local.clone());
@@ -471,6 +471,10 @@
       case 'marguru': add(C(0.32, 0.1, 0.6, 16), A, 0, 0.45, 0, 0, 0, Math.PI / 2); add(B(0.08, 0.3, 0.08), D, -0.1, 0.15); add(C(0.33, 0.33, 0.04, 16), Wh, 0.31, 0.45, 0, 0, 0, Math.PI / 2); break; // megaphone
       case 'mrbigstage': add(C(0.2, 0.32, 0.75, 4), D, 0, 0.375, 0, 0, Math.PI / 4); add(B(0.55, 0.05, 0.35), A, 0, 0.78, 0, 0.3); add(Sp(0.06), M, 0, 0.95, -0.1); break; // lectern
       case 'csuitecoach': add(C(0.35, 0.35, 0.25, 20), G, 0, 0.12); for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5; add(new THREE.ConeGeometry(0.09, 0.3, 6), G, Math.sin(a) * 0.3, 0.38, Math.cos(a) * 0.3); add(Sp(0.05), A, Math.sin(a) * 0.36, 0.14, Math.cos(a) * 0.36); } break; // crown
+      case 'twoinlove': { const h = new THREE.Shape(); h.moveTo(0, -0.32); h.bezierCurveTo(-0.42, -0.04, -0.42, 0.34, -0.19, 0.34);
+        h.bezierCurveTo(-0.08, 0.34, 0, 0.27, 0, 0.17); h.bezierCurveTo(0, 0.27, 0.08, 0.34, 0.19, 0.34); h.bezierCurveTo(0.42, 0.34, 0.42, -0.04, 0, -0.32);
+        const heart = () => new THREE.ExtrudeGeometry(h, { depth: 0.12, bevelEnabled: false }).translate(0, 0, -0.06);
+        add(heart(), A, -0.13, 0.42, 0, 0, 0, 0.22); add(heart(), Wh, 0.17, 0.36, -0.14, 0, 0, -0.22).scale.set(0.8, 0.8, 0.8); break; } // two hearts
       default: add(new THREE.IcosahedronGeometry(0.4), A, 0, 0.4);
     }
     const c = new THREE.Box3().setFromObject(g).getCenter(new THREE.Vector3());   // centre it, so the click target sits on the anchor

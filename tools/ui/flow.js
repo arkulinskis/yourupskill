@@ -36,9 +36,9 @@
   try {
     // ---- landing (visitors)
     await page('#landing', () => $('.jr-hero'), 'landing');
-    await until(() => $$('.jr-stop').length === 17, 'seventeen stops on the journey');
+    await until(() => $$('.jr-stop').length === 18, 'eighteen stops on the journey');
     ok($$('.jr-stop').every((a) => /^\/[a-z]+$/.test(a.getAttribute('href'))), 'landing: every stop links through the hub redirect (/key)');
-    ok(/powerpipes/.test($$('.jr-stop')[0].getAttribute('href')) && /csuitecoach/.test($$('.jr-stop')[16].getAttribute('href')), 'landing: the journey starts with everyday life and ends in the boardroom');
+    ok(/powerpipes/.test($$('.jr-stop')[0].getAttribute('href')) && /csuitecoach/.test($$('.jr-stop')[17].getAttribute('href')), 'landing: the journey starts with everyday life and ends in the boardroom');
     ok(/Free/.test($('.jr-facts').textContent) && /free while the academy grows/.test($('.jr-end').textContent), 'landing: free for now, said in the hero and at the end');
     ok($$('.jr-stop').every((a) => /Start course/.test(a.textContent) && /Level ?\d\d/.test(a.textContent.replace(/\s+/g, ' '))), 'landing: every card has a level and a Start course call');
     ok($$('.jr-route button').length === 4 && $$('.jr-wardrobe [data-try]').length === 5, 'landing: four-leg index and the five-outfit wardrobe');
@@ -80,8 +80,8 @@
     ok($('.anvil-role-avatar button') && /FT/.test($('.anvil-role-avatar button').textContent), 'header: account button with initials');
 
     // ---- home: the course cards for signed-in people
-    await page('#home', () => $$('.yu-course').length === 17, 'home');
-    ok($('.yu-course[href="/cafguide"]'), 'home: the seventeen courses as links through the redirect');
+    await page('#home', () => $$('.yu-course').length === 18, 'home');
+    ok($('.yu-course[href="/cafguide"]'), 'home: the eighteen courses as links through the redirect');
 
     // ---- profile: change the name
     await page('#profile', () => $('.pf-grid'), 'profile');

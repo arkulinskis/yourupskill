@@ -20,6 +20,7 @@ COURSES = {
     "parapeet": ("phrases", "Parapeet", "parapeet.com", None),
     "sayback": ("drive", "Spoken Miles", "spokenmiles.com", None),
     "topameal": ("dinner", "Topameal", "topameal.com", None),
+    "twoinlove": ("love", "Twoinlove", None, "https://twoinlove.anvil.app"),
     "masterinvestor": ("invest", "Master Investor", None, "https://master-investor.anvil.app"),
     "businessbuddy": ("business", "Business Buddy", None, "https://business-buddy.anvil.app"),
     "cafguide": ("caf", "CAF Guide", None, "https://caf-guide.anvil.app"),

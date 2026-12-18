@@ -6,14 +6,15 @@ description: Context, workflow and recipes for YourUpskill (folder yourupskill),
 # YourUpskill: working on the app
 
 **What it is:** the front door of the YourUpskill academy (brand made 2026-12-06; not Addanapp or Arkvital
-branding on the page itself, only the standard footer lines). Visitors see a ladder of seventeen courses and a course
+branding on the page itself, only the standard footer lines). Visitors see a ladder of eighteen courses and a course
 list; every course link goes to `/<key>` (server route, 302) which counts the visit in `clicks` and sends them to
 `https://<key>.yourupskill.com/`, or to the course's .anvil.app address when Admin -> Courses is set to that;
 own-domain courses (parapeet.com, spokenmiles.com, topameal.com) always go to their domain.
-Accounts exist only for the admin. The seventeen courses are separate apps (keys in APP_MAKER/apps.json: csuitecoach,
+Accounts exist only for the admin. The eighteen courses are separate apps (keys in APP_MAKER/apps.json: csuitecoach,
 productexpert, dealcraft, salesobjections, marguru, aiexpert, qamastery, osinty, masterinvestor, guild = CAF Guide,
 subdomain `cafguide`, mrbigstage, jevbuddy, businessbuddy (added 2026-12-09); powerpipes (powerpipes.yourupskill.com), parapeet, sayback =
-Spoken Miles, topameal (own domains), added 2026-12-18 on the track "Speak, sing and cook").
+Spoken Miles, topameal (own domains), added 2026-12-18 on the track "Speak, sing and cook"; twoinlove
+(twoinlove.yourupskill.com, /love) added 2026-12-18 later, and the track became "Speak, sing, cook and love").
 
 **Where it lives:**
 - Folder `C:\Users\arkvi\Documents\CLAUDE\yourupskill\` = the git clone of **github.com/arkulinskis/yourupskill**, branch `master`.
@@ -28,7 +29,7 @@ brass #e0a526 (decoration only: rung numbers, rails; never text on paper), dark 
 headings and UI, Source Serif 4 for reading text; 6px radius, hairlines, one soft shadow; the landing's one authored
 moment was the ladder's rungs climbing into place. **Since 2026-12-18 the landing is "The Journey"** (the user's
 pick from three layouts and five colour moods): Sunset palette (bg #1D1320, panel #281A2D, amber #FFB454, coral #FF8A7A,
-lilac #C9A7FF, gold #FFD166, mint #8FE3C8 for Speak, sing and cook), Chakra Petch headings + JetBrains Mono tags,
+lilac #C9A7FF, gold #FFD166, mint #8FE3C8 for Speak, sing, cook and love), Chakra Petch headings + JetBrains Mono tags,
 always dark; two 3D travellers with light-brown skin (racially ambiguous, user's wish), "same adults, outfits only":
 onesie + pacifier -> weekend tees -> smart casual -> office wear -> suits as the visitor scrolls the four legs
 (everyday life first, boardroom last). Copy rules from the user: call it a **journey**, never "ride/riding" (babies);

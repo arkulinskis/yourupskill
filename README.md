@@ -1,6 +1,6 @@
 # YourUpskill
 
-The front door of the YourUpskill academy (yourupskill.com): one page that lists the seventeen courses and sends
+The front door of the YourUpskill academy (yourupskill.com): one page that lists the eighteen courses and sends
 visitors to each course's own subdomain (`<key>.yourupskill.com`), or to its own domain for the three that kept one
 (parapeet.com, spokenmiles.com, topameal.com). Each course is its own Anvil app; this one is the hub
 and the redirector. Built on [Anvil](https://anvil.works) as native
@@ -12,8 +12,8 @@ Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPane
 ## What it does
 
 **Visitors**
-- Landing, "The Journey" (2026-12-18, Sunset colours, always dark): the seventeen courses as stops on four legs,
-  everyday life first and the boardroom last (Speak, sing and cook; Money and service; Build and test; Lead and sell),
+- Landing, "The Journey" (2026-12-18, Sunset colours, always dark): the eighteen courses as stops on four legs,
+  everyday life first and the boardroom last (Speak, sing, cook and love; Money and service; Build and test; Lead and sell),
   while two 3D travellers on a glowing platform change outfits as you scroll: onesies, weekend tees, smart casual,
   office wear, suits. They wave after each change and when clicked ("Say hi"). Copy: every course is free for now
   (prices may come later), for a great career and a good life, more courses on the way. Also a "pick your difficulty"
@@ -36,6 +36,7 @@ Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPane
 | Parapeet | parapeet.com (own domain) | /phrases | none, always the domain |
 | Spoken Miles (key sayback) | spokenmiles.com (own domain) | /drive | none, always the domain |
 | Topameal | topameal.com (own domain) | /dinner | none, always the domain |
+| Twoinlove | twoinlove.yourupskill.com | /love | twoinlove.anvil.app |
 | Master Investor | masterinvestor.yourupskill.com | /invest | master-investor.anvil.app |
 | Business Buddy | businessbuddy.yourupskill.com | /business | business-buddy.anvil.app |
 | CAF Guide | cafguide.yourupskill.com | /caf | caf-guide.anvil.app |
@@ -108,7 +109,7 @@ git push origin master                   # deploy
 ## Project layout
 
 ```
-client_code/    catalog.py (the seventeen courses), startup.py, router.py, state.py, auth.py, legal.py; Layouts/Shell, Pages/*, Components/*, Items/*, Dialogs/*
+client_code/    catalog.py (the eighteen courses), startup.py, router.py, state.py, auth.py, legal.py; Layouts/Shell, Pages/*, Components/*, Items/*, Dialogs/*
 server_code/    common.py, Redirects.py (routes + visit counts), Accounts.py, Admin.py, DemoData.py, Feedback.py, SchemaCheck.py, legal_server.py
 theme/assets/   app.css, icons.css (generated), app-kit.js, theme.css (spinner), icon.svg + PNG icons
 tools/          check.py, assets.py, build_icons.py, make_icons.py, ui_test.py + ui/, live/drive.mjs, testing/
