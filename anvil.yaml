@@ -494,8 +494,8 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="gkv3g7j" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=8f508d76cd">
-    <link rel="stylesheet" href="_/theme/app.css?v=951451ae34">
-    <script src="_/theme/journey3d.js?v=a798be2ea8"></script>
+    <link rel="stylesheet" href="_/theme/app.css?v=c15fa8ff90">
+    <script src="_/theme/journey3d.js?v=84c066c8b3"></script>
     <script src="_/theme/app-kit.js?v=c02a83ca88"></script>
 package_name: YourUpskill
 runtime_options:

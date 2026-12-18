@@ -18,6 +18,12 @@ Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPane
   office wear, suits. They wave after each change and when clicked ("Say hi"). Copy: every course is free for now
   (prices may come later), for a great career and a good life, more courses on the way. Also a "pick your difficulty"
   table, FAQ and an outfit dock with five pips that jump to each leg. Every stop links through the hub redirect.
+  Redesigned later on 2026-12-18: hero (headline, two-line pitch, "Explore the skills" + "Meet the travellers", one
+  facts line), "Explore the skills" with a four-leg index (skills count + the outfit each leg unlocks), course cards
+  coloured by their leg (name, level numeral, topic, line, who it's for, "Start course" + address), How it works
+  (three steps with small line drawings), Your personal journey (try on any of the five outfits; collected shapes
+  counter), Why YourUpskill, final call. The scene is calmer: fewer floating shapes, a low dark plinth, contact shadows,
+  a ring of light on each level-up, travellers larger; hovering a card lifts its 3D shape.
   The 3D: theme/assets/journey3d.js + bundled three.js 0.170 + ten models yu-<guy|girl>-<1..5>.glb (about 2.7 MB each,
   only the current and next outfit load), made in Blender by blender-studio/ride/build.py.
 - Short addresses: `yourupskill.com/<key>` and `yourupskill.com/<alias>` answer with a 302 to

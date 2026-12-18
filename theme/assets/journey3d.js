@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   const MODELS_V = '2';
-  const STAGES = ['Day one: onesies', 'Everyday life: weekend tees', 'Money sense: smart casual', 'Getting hired: office wear', 'Boardroom: suits'];
+  const STAGES = [['Onesies', 'day one'], ['Weekend tees', 'speak, sing and cook'], ['Smart casual', 'money and service'], ['Office wear', 'build and test'], ['Suits', 'lead and sell']];
   let run = null;
 
   function start(root) { stop(); if (root) run = makeRun(root); }
@@ -23,18 +23,21 @@
     const offs = [];
     const on = (t, ev, fn, o) => { t.addEventListener(ev, fn, o); offs.push(() => t.removeEventListener(ev, fn, o)); };
     document.documentElement.classList.add('jr-on');
-    const trip = { stage: 0, scroll: 0, subs: [], alive: true };
+    const trip = { stage: 0, scroll: 0, subs: [], alive: true, pin: 0 };
 
     // ---- page: stages, progress, dock, jumps
     const secs = $$('[data-stage]'), xp = $('.jr-xp i'), pips = $$('.jr-pips button');
-    const nEl = $('.jr-n'), nmEl = $('.jr-dock-nm'), loadEl = $('.jr-load');
+    const nEl = $('.jr-n'), nmEl = $('.jr-dock-name'), legEl = $('.jr-dock-leg'), loadEl = $('.jr-load'), tries = $$('[data-try]'), pinSec = $('[data-pin]');
     const behavior = reduce ? 'auto' : 'smooth';
     const setStage = s => {
       if (s === trip.stage) return;
       trip.stage = s;
       if (nEl) nEl.textContent = String(s);
-      if (nmEl) nmEl.textContent = STAGES[s - 1];
-      pips.forEach((b, i) => { b.classList.toggle('on', i < s); b.setAttribute('aria-pressed', i === s - 1 ? 'true' : 'false'); });
+      if (nmEl) nmEl.textContent = STAGES[s - 1][0];
+      if (legEl) legEl.textContent = ', ' + STAGES[s - 1][1];
+      pips.forEach((b, i) => { b.classList.toggle('on', i < s); b.classList.toggle('now', i === s - 1); b.setAttribute('aria-pressed', i === s - 1 ? 'true' : 'false'); });
+      tries.forEach(b => b.setAttribute('aria-pressed', +b.dataset.try === s ? 'true' : 'false'));
+      root.dataset.stage = String(s);
       trip.subs.forEach(f => f(s));
     };
     const onScroll = () => {
@@ -44,6 +47,10 @@
       root.style.setProperty('--jr-scrim', String(Math.max(0, 1 - scrollY / (innerHeight * 0.7))));   // phones: overlay only behind the hero
       const y = innerHeight * 0.55; let s = 1;
       for (const el of secs) if (el.getBoundingClientRect().top < y) s = +el.dataset.stage;
+      if (trip.pin) {   // an outfit tried on in "Your personal journey" holds while that section is on screen
+        const r = pinSec && pinSec.getBoundingClientRect();
+        if (r && r.top < innerHeight && r.bottom > 0) s = trip.pin; else trip.pin = 0;
+      }
       setStage(s);
     };
     on(window, 'scroll', onScroll, { passive: true });
@@ -51,8 +58,10 @@
     on(root, 'click', e => {
       const j = e.target.closest('[data-jump]');
       if (j) { const t = root.querySelector('[data-anchor="' + j.dataset.jump + '"]'); if (t) t.scrollIntoView({ behavior, block: 'start' }); return; }
+      const tr = e.target.closest('[data-try]');
+      if (tr) { trip.pin = +tr.dataset.try; setStage(trip.pin); return; }
       const g = e.target.closest('[data-go]');
-      if (g) { const t = secs.find(el => el.dataset.stage === g.dataset.go); if (t) t.scrollIntoView({ behavior, block: 'start' }); }
+      if (g) { trip.pin = 0; const t = secs.find(el => el.dataset.stage === g.dataset.go); if (t) t.scrollIntoView({ behavior, block: 'start' }); }
     });
     onScroll();
 
@@ -73,8 +82,8 @@
       R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
       R.outputColorSpace = THREE.SRGBColorSpace;
       const S = new THREE.Scene();
-      S.fog = new THREE.Fog(0x2a1830, 10, 26);
-      const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 80);
+      S.fog = new THREE.Fog(0x2a1830, 9, 24);
+      const cam = new THREE.PerspectiveCamera(28, 1, 0.1, 80);
       const pm = new THREE.PMREMGenerator(R);
       S.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
       S.environmentIntensity = 0.35;
@@ -96,20 +105,29 @@
 
       // platform
       const stage = new THREE.Group(); S.add(stage);
-      const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.7, 0.14, 72), new THREE.MeshStandardMaterial({ color: 0x281A2D, roughness: 0.32, metalness: 0.5 }));
-      disc.position.y = -0.07; stage.add(disc);
-      const ringMat = c => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
-      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.022, 10, 160), ringMat(0xFFB454));
-      ring1.rotation.x = Math.PI / 2; ring1.position.y = 0.005; stage.add(ring1);
-      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.01, 8, 120, Math.PI * 1.4), ringMat(0xC9A7FF));
-      ring2.rotation.x = Math.PI / 2; ring2.position.y = 0.006; stage.add(ring2);
+      // platform: a low, dark plinth that grounds the travellers without competing with them
+      const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.36, 0.08, 72), new THREE.MeshStandardMaterial({ color: 0x1F1424, roughness: 0.75, metalness: 0.1 }));
+      disc.position.y = -0.04; stage.add(disc);
+      const ringMat = (c, o) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false, transparent: true, opacity: o });
+      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.33, 0.008, 8, 160), ringMat(0xFFB454, 0.55));
+      ring1.rotation.x = Math.PI / 2; ring1.position.y = 0.002; stage.add(ring1);
+      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.005, 6, 120, Math.PI * 1.4), ringMat(0xC9A7FF, 0.4));
+      ring2.rotation.x = Math.PI / 2; ring2.position.y = 0.004; stage.add(ring2);
+      let pulse = 9;   // a soft ring of light runs out from the travellers' feet when they level up
+      const wave3 = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 6, 120), ringMat(0xFFD166, 0));
+      wave3.rotation.x = Math.PI / 2; wave3.position.y = 0.006; stage.add(wave3);
       const dotTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.35, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
-      const pool = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.6), new THREE.MeshBasicMaterial({ map: dotTex, color: 0xFF9A5A, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false }));
-      pool.rotation.x = -Math.PI / 2; pool.position.y = 0.012; stage.add(pool);
+      const pool = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4), new THREE.MeshBasicMaterial({ map: dotTex, color: 0xFF9A5A, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false }));
+      pool.rotation.x = -Math.PI / 2; pool.position.y = 0.008; stage.add(pool);
+      for (const x of [-0.42, 0.42]) {   // contact shadows under each traveller
+        const sh = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.62), new THREE.MeshBasicMaterial({ map: dotTex, color: 0x000000, transparent: true, opacity: 0.55, depthWrite: false }));
+        sh.rotation.x = -Math.PI / 2; sh.position.set(x, 0.01, 0); stage.add(sh);
+      }
 
       // lights
-      S.add(new THREE.HemisphereLight(0xFFD8C2, 0x2B1D2F, 0.9));
-      const key = new THREE.DirectionalLight(0xFFE2C4, 2.3); key.position.set(2.5, 4, 4); S.add(key);
+      S.add(new THREE.HemisphereLight(0xFFD8C2, 0x2B1D2F, 0.75));
+      const key = new THREE.DirectionalLight(0xFFE0BE, 2.1); key.position.set(2.2, 4.2, 4.5); S.add(key);
+      const fill = new THREE.DirectionalLight(0xF2D6FF, 0.55); fill.position.set(-3, 1.4, 4); S.add(fill);
       const rimA = new THREE.DirectionalLight(0xC9A7FF, 2.6); rimA.position.set(-3, 3, -4); S.add(rimA);
       const rimB = new THREE.DirectionalLight(0xFF8A7A, 2.0); rimB.position.set(3, 2, -3); S.add(rimB);
 
@@ -118,19 +136,19 @@
       const cols = [0xFF8A7A, 0xC9A7FF, 0xFFD166, 0x8FE3C8];
       let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
       const shapes = [];
-      for (let i = 0; i < (small ? 12 : 20); i++) {
+      for (let i = 0; i < (small ? 4 : 7); i++) {   // a few distant shapes for depth; the course shapes are the stars
         const side = i % 2 ? 1 : -1, c = cols[i % 4];
-        const m = new THREE.Mesh(geos[i % 5], new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.18, roughness: 0.35, metalness: 0.15, flatShading: true }));
-        m.position.set(side > 0 ? 1.6 + rnd() * 3.6 : -0.6 - rnd() * 2.2, -1 + rnd() * 6.5, side > 0 ? -1.2 - rnd() * 5 : -4 - rnd() * 5);
-        m.scale.setScalar(0.6 + rnd() * 0.9);
+        const m = new THREE.Mesh(geos[i % 5], new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.1, roughness: 0.45, metalness: 0.15, flatShading: true }));
+        m.position.set(side > 0 ? 2.6 + rnd() * 3.4 : 0.4 + rnd() * 1.6, side > 0 ? -0.5 + rnd() * 6 : 3.6 + rnd() * 2.4, -5 - rnd() * 6);   // right of and above the travellers, never behind the text
+        m.scale.setScalar(0.45 + rnd() * 0.5);
         m.userData = { y: m.position.y, k: 0.6 + rnd() * 1.6, sp: (rnd() - .5) * 1.2, ph: rnd() * 6 };
         S.add(m); shapes.push(m);
       }
       // drifting sparks
-      const NS = small ? 220 : 480, sp = new Float32Array(NS * 3);
+      const NS = small ? 120 : 220, sp = new Float32Array(NS * 3);
       for (let i = 0; i < NS; i++) { sp[i * 3] = (rnd() - .5) * 16; sp[i * 3 + 1] = rnd() * 7; sp[i * 3 + 2] = -1 - rnd() * 12; }
       const sparkG = new THREE.BufferGeometry(); sparkG.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-      S.add(new THREE.Points(sparkG, new THREE.PointsMaterial({ size: 0.07, map: dotTex, color: 0xFFC27A, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false })));
+      S.add(new THREE.Points(sparkG, new THREE.PointsMaterial({ size: 0.055, map: dotTex, color: 0xFFC27A, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })));
       // outfit-change burst
       const NB = 220, bp = new Float32Array(NB * 3), bv = new Float32Array(NB * 3);
       const burstG = new THREE.BufferGeometry(); burstG.setAttribute('position', new THREE.BufferAttribute(bp, 3));
@@ -144,7 +162,7 @@
           bp[i * 3] = (i % 2 ? -0.45 : 0.45) + Math.cos(a) * 0.2; bp[i * 3 + 1] = 0.2 + rnd() * 1.6; bp[i * 3 + 2] = Math.sin(a) * 0.2;
           bv[i * 3] = Math.cos(a) * r; bv[i * 3 + 1] = 0.5 + rnd() * 2.2; bv[i * 3 + 2] = Math.sin(a) * r;
         }
-        burstM.color.setHex(c); burstT = 0;
+        burstM.color.setHex(c); burstT = 0; pulse = 0; wave3.material.color.setHex(c);
       };
 
       // course shapes: one floats beside each course card; click it and it lands at the travellers' feet
@@ -165,8 +183,11 @@
         const a = ((n * 0.618) % 1 - 0.5) * 2.6, r = 0.42 + (n % 4) * 0.2;
         return new THREE.Vector3(Math.sin(a) * r, 0, 0.25 + Math.cos(a) * r * 0.7);
       };
+      const gotEl = $('.jr-got');
       const toss = p => {
         p.tossed = true; const o = p.obj;
+        if (gotEl) gotEl.textContent = landed + 1 === 1 ? '1 of 17 collected so far.' : (landed + 1) + ' of ' + props.length + ' collected so far.';
+        p.card.classList.add('jr-taken');
         const from = o.position.clone(), s0 = o.scale.x, local = spot(landed++), s1 = 0.22;
         const to = stage.localToWorld(local.clone());
         const ry = o.rotation.y % (Math.PI * 2), spin = Math.PI * 2 - ry + (p.i % 5 - 2) * 0.25;
@@ -183,7 +204,7 @@
 
       // the travellers
       const loader = new GLTFLoader(), cache = {}, got = {};
-      const PLACE = { guy: [-0.45, 0.18], girl: [0.45, -0.18] };
+      const PLACE = { guy: [-0.42, 0.16], girl: [0.42, -0.16] };
       const hold = {}, live = {};
       for (const k in PLACE) { const g = new THREE.Group(); g.position.x = PLACE[k][0]; g.rotation.y = PLACE[k][1]; stage.add(g); hold[k] = g; }
       let firstDone = false;
@@ -198,7 +219,7 @@
           g.scene.traverse(o => { if (o.isMesh) { o.frustumCulled = false; if (o.material) o.material.envMapIntensity = 0.6; } });
           const clip = re => g.animations.find(a => re.test(a.name));
           // the mocap idle leans and gestures: settle it on its calmest frame, keep a third of the motion, smooth it, stand it up
-          const idleClip = tidyClip(THREE, g.scene, clip(/idle/i) || g.animations[0], { amp: 0.3, rad: 7, calm: true, loop: true });
+          const idleClip = tidyClip(THREE, g.scene, clip(/idle/i) || g.animations[0], { amp: 0.3, rad: 7, calm: true, loop: true, arms: 0.6 });
           const wv = clip(/wave/i), waveClip = wv && tidyClip(THREE, g.scene, wv, { amp: 1, rad: 2 });
           const mixer = new THREE.AnimationMixer(g.scene);
           const idle = mixer.clipAction(idleClip); idle.timeScale = 0.5;
@@ -239,7 +260,7 @@
           if (c === 'guy') burst(STAGE_COL[s]);
           if (!reduce && s > 1) later(() => live[c] === g && wave(c), c === 'guy' ? 750 : 1050);
         }, reduce ? 0 : 260);
-        if (!firstDone && live.guy && live.girl) { firstDone = true; if (loadEl) loadEl.textContent = 'Click a course\u2019s shape to toss it over'; }
+        if (!firstDone && live.guy && live.girl) { firstDone = true; if (loadEl) loadEl.textContent = 'Toss a course\u2019s shape to them, or say hi'; }
       };
       const go = s => { show('guy', s); show('girl', s); if (s < 5) { load('guy', s + 1).catch(() => {}); load('girl', s + 1).catch(() => {}); } };
       trip.subs.push(go);
@@ -263,8 +284,8 @@
       const size = () => {
         const w = innerWidth, h = innerHeight;
         R.setSize(w, h, false); cam.aspect = w / h;
-        if (w >= 900) { cam.setViewOffset(w, h, -w * 0.22, 0, w, h); camBase.set(0, 1.15, 7.2); look.set(0, 0.92, 0); }
-        else { cam.clearViewOffset(); camBase.set(0, 1.3, w / h < 0.7 ? 9.6 : 7.5); look.set(0, 2.15, 0); }
+        if (w >= 900) { cam.setViewOffset(w, h, -w * 0.25, 0, w, h); camBase.set(0, 1.1, 6.6); look.set(0, 0.9, 0); }
+        else { cam.clearViewOffset(); camBase.set(0, 1.25, w / h < 0.7 ? 9.4 : 7.4); look.set(0, 2.25, 0); }
         cam.updateProjectionMatrix();
       };
       size(); on(window, 'resize', size);
@@ -294,17 +315,18 @@
           ndc.set((r.right + (wide ? 74 : 30)) / innerWidth * 2 - 1, -((r.top + Math.min(r.height / 2, 96)) / innerHeight) * 2 + 1);
           ray.setFromCamera(ndc, cam);
           if (!ray.ray.intersectPlane(plane, hitP)) continue;
-          p.s += ((hover === p ? 1.18 : 1) - p.s) * Math.min(1, dt * 6);
+          p.s += ((hover === p || p.card.matches(':hover, :focus-visible') ? 1.2 : 1) - p.s) * Math.min(1, dt * 6);
           p.obj.position.copy(hitP); p.obj.position.y += Math.sin(t * 0.7 + p.ph) * 0.03 * m;
           p.obj.rotation.set(Math.sin(t * 0.4 + p.ph) * 0.12 * m, t * 0.35 * m + p.ph, 0);
           p.obj.scale.setScalar((wide ? 0.3 : 0.4) * p.s);
         }
-        ring1.rotation.z = t * 0.2 * m; ring2.rotation.z = -t * (firstDone ? 0.2 : 1.5) * m;
-        sunU.t.value = t * m; sun.position.y = 2.6 - sc * 1.6;
+        ring1.rotation.z = t * 0.2 * m; ring2.rotation.z = -t * (firstDone ? 0.15 : 1.5) * m;
+        if (pulse < 1.6) { pulse += dt; const k = pulse / 1.6; wave3.scale.setScalar(0.4 + k * 1.1); wave3.material.opacity = 0.7 * (1 - k) * (1 - k); }
+        sunU.t.value = t * m; sun.position.y = 2.3 - sc * 1.4;
         for (const s of shapes) {
           const u = s.userData;
           s.rotation.x = t * u.sp * 0.4 * m + u.ph; s.rotation.y = t * u.sp * 0.3 * m;
-          const y = u.y + sc * u.k * 6 + Math.sin(t * 0.6 + u.ph) * 0.12 * m;
+          const y = u.y + sc * u.k * 3 + Math.sin(t * 0.5 + u.ph) * 0.1 * m;
           s.position.y = ((y + 1.5) % 8 + 8) % 8 - 1.5;
         }
         if (m) {
@@ -397,6 +419,20 @@
       if (hp && Math.abs(dy) > 1e-5) {
         const p0 = hips.parent.worldToLocal(W(hips)), d = hips.parent.worldToLocal(W(hips).add(new THREE.Vector3(0, dy, 0))).sub(p0);
         for (let i = 0; i < hp.out.length; i += 3) { hp.out[i] += d.x; hp.out[i + 1] += d.y; hp.out[i + 2] += d.z; }
+      }
+    }
+    if (o.calm) {   // the base pose holds the arms out a little; let them hang closer to the body
+      for (const side of ['left', 'right']) {
+        const arm = bone(new RegExp(side + 'arm$', 'i')), fore = bone(new RegExp(side + 'forearm$', 'i'));
+        const aq = arm && fore && tracks.find(k => k.x.obj === arm && k.x.prop === 'quaternion');
+        if (!aq) continue;
+        pose(first());
+        const dir = W(fore).sub(W(arm)).normalize(), to = new THREE.Vector3(dir.x * o.arms, dir.y, dir.z).normalize();
+        if (to.y > -0.5) continue;   // only for arms that already hang down
+        const qW = new THREE.Quaternion().setFromUnitVectors(dir, to);
+        const qp = arm.parent.getWorldQuaternion(new THREE.Quaternion());
+        const qc = qp.clone().invert().multiply(qW).multiply(qp);
+        for (let i = 0; i < aq.out.length; i += 4) qb.fromArray(aq.out, i).premultiply(qc).toArray(aq.out, i);
       }
     }
     const made = tracks.map(k => new k.x.t.constructor(k.x.t.name, Array.from(k.x.t.times), Array.from(k.out)));

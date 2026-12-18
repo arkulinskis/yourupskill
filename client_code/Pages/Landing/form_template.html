@@ -1,89 +1,143 @@
 <anvil-form layout="YourUpskill.Layouts.Shell">
   <anvil-block slot="content">
     <div class="page-landing jr" anvil:name="root">
-      <canvas class="jr-gl" role="img" aria-label="Two 3D travellers on a glowing platform. Their outfits change as you scroll. Click the shape beside a course to toss it to their feet."></canvas>
+      <canvas class="jr-gl" role="img" aria-label="Two 3D travellers on a small stage at sunset. Their outfits change as you scroll, from onesies to suits. Click the shape beside a course to toss it to their feet."></canvas>
       <div class="jr-scrim" aria-hidden="true"></div>
       <div class="jr-xp" aria-hidden="true"><i></i></div>
 
       <div class="jr-col">
         <section class="jr-hero" data-stage="1">
           <h1>Skip the long way. Level up fast.</h1>
-          <p class="jr-lede">Seventeen skills for a great career and a better life outside work. Short lessons, drills that come back before you forget, real cases. Scroll to start the journey, or jump in at any stop.</p>
-          <p class="jr-tags"><span>17 courses</span><span>All free for now</span><span>More on the way</span></p>
+          <p class="jr-lede">Seventeen skills for a great career and a better life outside work.</p>
+          <p class="jr-sub">Short lessons, practical drills and real cases that build skills you can use this week, without signing up for a long course.</p>
           <div class="jr-ctas">
-            <button type="button" class="jr-btn" data-jump="every">Start the journey</button>
+            <button type="button" class="jr-btn" data-jump="skills">Explore the skills</button>
+            <button type="button" class="jr-link" data-jump="journey">Meet the travellers</button>
           </div>
-          <p class="jr-now"><b>Every course is free right now.</b> That may change as the academy grows, so start while it costs nothing.</p>
-          <p class="jr-hint">Our two travellers start out in onesies. Scroll and watch each new skill upgrade their wardrobe, and click the shape beside a course to toss it to them.</p>
+          <p class="jr-facts"><span><b>17</b> skills</span><span><b>Free</b> for now, no card</span><span>Runs in your browser</span></p>
         </section>
 
-        <section class="jr-leg" data-stage="2" data-anchor="every">
+        <section class="jr-intro" data-stage="1" data-anchor="skills">
+          <h2>Explore the skills</h2>
+          <p class="jr-text">Four legs, everyday life first and the boardroom last. Every leg you pass dresses the travellers for the next part of the journey. Start anywhere: each skill is its own short course.</p>
+          <ul class="jr-route">
+            <li class="t-everyday"><button type="button" data-jump="leg1"><span class="jr-dot" aria-hidden="true"></span><b>Speak, sing and cook</b><span>4 skills · weekend tees</span></button></li>
+            <li class="t-life"><button type="button" data-jump="leg2"><span class="jr-dot" aria-hidden="true"></span><b>Money and service</b><span>3 skills · smart casual</span></button></li>
+            <li class="t-tech"><button type="button" data-jump="leg3"><span class="jr-dot" aria-hidden="true"></span><b>Build and test</b><span>4 skills · office wear</span></button></li>
+            <li class="t-lead"><button type="button" data-jump="leg4"><span class="jr-dot" aria-hidden="true"></span><b>Lead and sell</b><span>6 skills · suits</span></button></li>
+          </ul>
+        </section>
+
+        <section class="jr-leg t-everyday" data-stage="2" data-anchor="leg1">
           <div class="jr-gap"></div>
-          <h2 class="jr-pill t-everyday">Leg 1 · Speak, sing and cook</h2>
+          <header class="jr-leghead">
+            <h2>Speak, sing and cook</h2>
+            <p>Leg 1 of 4: languages, singing in tune and dinner sorted. Unlocks weekend tees.</p>
+          </header>
           <anvil-component type="RepeatingPanel" name="every_panel" prop:item_template="YourUpskill.Items.Stop" prop:role='["jr-stops"]'></anvil-component>
         </section>
 
-        <section class="jr-leg" data-stage="3">
+        <section class="jr-leg t-life" data-stage="3" data-anchor="leg2">
           <div class="jr-gap"></div>
-          <h2 class="jr-pill t-life">Leg 2 · Money and service</h2>
+          <header class="jr-leghead">
+            <h2>Money and service</h2>
+            <p>Leg 2 of 4: investing, opening a small business and the Canadian Armed Forces. Unlocks smart casual.</p>
+          </header>
           <anvil-component type="RepeatingPanel" name="money_panel" prop:item_template="YourUpskill.Items.Stop" prop:role='["jr-stops"]'></anvil-component>
         </section>
 
-        <section class="jr-leg" data-stage="4">
+        <section class="jr-leg t-tech" data-stage="4" data-anchor="leg3">
           <div class="jr-gap"></div>
-          <h2 class="jr-pill t-tech">Leg 3 · Build and test</h2>
+          <header class="jr-leghead">
+            <h2>Build and test</h2>
+            <p>Leg 3 of 4: AI engineering, testing, decision models and open-source intelligence. Unlocks office wear.</p>
+          </header>
           <anvil-component type="RepeatingPanel" name="build_panel" prop:item_template="YourUpskill.Items.Stop" prop:role='["jr-stops"]'></anvil-component>
         </section>
 
-        <section class="jr-leg" data-stage="5">
+        <section class="jr-leg t-lead" data-stage="5" data-anchor="leg4">
           <div class="jr-gap"></div>
-          <h2 class="jr-pill t-lead">Leg 4 · Lead and sell</h2>
+          <header class="jr-leghead">
+            <h2>Lead and sell</h2>
+            <p>Leg 4 of 4: product, deals, objections, marketing, speaking and the C-suite. Unlocks suits.</p>
+          </header>
           <anvil-component type="RepeatingPanel" name="lead_panel" prop:item_template="YourUpskill.Items.Stop" prop:role='["jr-stops"]'></anvil-component>
         </section>
 
-        <section class="jr-leg jr-arrive" data-stage="5">
-          <div class="jr-panel jr-how">
-            <h3>How it works</h3>
-            <ul>
-              <li><b>Work and life</b><span>Lead, sell and build with AI at work. Invest, speak a new language, sing in tune and sort out dinner at home.</span></li>
-              <li><b>One idea per lesson</b><span>Each lesson teaches one thing, then asks you to use it. Short enough for a coffee break.</span></li>
-              <li><b>Drills come back</b><span>Practice returns right before you would forget it. Less re-reading, more remembering.</span></li>
-              <li><b>Nothing to install</b><span>Every course runs in the browser on a phone, tablet or computer. Several end in a certificate with a public check code.</span></li>
-              <li><b>Free for now</b><span>No card, no trial clock. Prices may come later as the academy grows, so the best time to start is now.</span></li>
-              <li><b>More stops coming</b><span>New courses join the journey as they are built.</span></li>
-            </ul>
+        <section class="jr-block" data-stage="5">
+          <h2>How it works</h2>
+          <ol class="jr-steps">
+            <li class="t-everyday">
+              <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M4 34 C20 34 22 8 36 8 S52 20 60 6" /><circle cx="4" cy="34" r="4" /><circle cx="22" cy="22" r="3" /><circle cx="36" cy="8" r="3" /><circle cx="60" cy="6" r="4" /></svg>
+              <h3>Choose a skill</h3>
+              <p>Seventeen to pick from, at work and at home. Each one is a short course of its own, so start with the one you need now.</p>
+            </li>
+            <li class="t-life">
+              <svg viewBox="0 0 64 40" aria-hidden="true"><rect x="6" y="14" width="34" height="22" rx="4" /><rect x="14" y="8" width="34" height="22" rx="4" /><path d="M42 24 l6 6 l12 -16" /></svg>
+              <h3>Learn, then practise</h3>
+              <p>Each lesson teaches one idea, then asks you to use it: a drill, a case, a recording. Drills come back right before you would forget them.</p>
+            </li>
+            <li class="t-lead">
+              <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M4 36 h14 v-10 h14 v-10 h14 v-10 h14" /><circle cx="53" cy="6" r="3" /></svg>
+              <h3>Use it on Monday</h3>
+              <p>Lessons are built around real situations: a meeting, a pitch, a portfolio, dinner tonight. Several courses end in a certificate with a public check code.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="jr-block jr-journey" data-stage="5" data-anchor="journey" data-pin>
+          <h2>Your personal journey</h2>
+          <p class="jr-text">Meet the two travellers. They start in onesies and finish in suits, and every leg of skills they pass changes how they show up: at the dinner table, with their money, at work and in the boardroom. That is the idea behind YourUpskill: a new skill should change something you can see.</p>
+          <p class="jr-text jr-try-note">Try on any outfit:</p>
+          <div class="jr-wardrobe">
+            <button type="button" data-try="1"><b>Onesies</b><span>Day one</span></button>
+            <button type="button" data-try="2" class="t-everyday"><b>Weekend tees</b><span>Speak, sing and cook</span></button>
+            <button type="button" data-try="3" class="t-life"><b>Smart casual</b><span>Money and service</span></button>
+            <button type="button" data-try="4" class="t-tech"><b>Office wear</b><span>Build and test</span></button>
+            <button type="button" data-try="5" class="t-lead"><b>Suits</b><span>Lead and sell</span></button>
           </div>
-          <div class="jr-panel">
-            <h3>Pick your difficulty</h3>
-            <div class="jr-scroll"><table>
-              <thead><tr><th scope="col">Mode</th><th scope="col">Per round</th><th scope="col">Entry</th><th scope="col">You leave with</th></tr></thead>
-              <tbody>
-                <tr><td>Hard: degree</td><td>Semesters</td><td>Tuition</td><td>A diploma, years later</td></tr>
-                <tr><td>Grind: bootcamp</td><td>Weeks of evenings</td><td>A big fee</td><td>A portfolio, if you finish</td></tr>
-                <tr><td>Random: playlists</td><td>Hours</td><td>Free</td><td>Tabs you never reopen</td></tr>
-                <tr class="jr-win"><td>Easy mode: YourUpskill</td><td>One short lesson</td><td>Free, for now</td><td>A skill you use Monday</td></tr>
-              </tbody>
-            </table></div>
-          </div>
-          <div class="jr-panel jr-faq">
+          <p class="jr-text jr-small">Every course card has a little 3D shape beside it. Click one and it lands at the travellers' feet. <span class="jr-got">Nothing collected yet.</span></p>
+        </section>
+
+        <section class="jr-block" data-stage="5">
+          <h2>Why YourUpskill</h2>
+          <ul class="jr-why">
+            <li><h3>Short on purpose</h3><p>One idea per lesson, short enough for a coffee break. No semesters, no weeks of evenings.</p></li>
+            <li><h3>Practice that sticks</h3><p>Drills, labs, case files and recordings, with practice that returns before you forget.</p></li>
+            <li><h3>Real situations</h3><p>Boardroom cases, 1,000 voiced sales objections, a stage to rehearse on, a week of one-pan dinners.</p></li>
+            <li><h3>Work and life</h3><p>From leading a company to singing in tune: seventeen skills, and more on the way.</p></li>
+          </ul>
+          <div class="jr-scroll" role="region" aria-label="How YourUpskill compares" tabindex="0"><table>
+            <caption>Pick your difficulty</caption>
+            <thead><tr><th scope="col">Mode</th><th scope="col">Per round</th><th scope="col">Entry</th><th scope="col">You leave with</th></tr></thead>
+            <tbody>
+              <tr><td>Hard: degree</td><td>Semesters</td><td>Tuition</td><td>A diploma, years later</td></tr>
+              <tr><td>Grind: bootcamp</td><td>Weeks of evenings</td><td>A big fee</td><td>A portfolio, if you finish</td></tr>
+              <tr><td>Random: playlists</td><td>Hours</td><td>Free</td><td>Tabs you never reopen</td></tr>
+              <tr class="jr-win"><td>Easy mode: YourUpskill</td><td>One short lesson</td><td>Free, for now</td><td>A skill you use Monday</td></tr>
+            </tbody>
+          </table></div>
+          <div class="jr-faq">
             <h3>Questions</h3>
-            <details><summary>Is it free?</summary><p>Yes. All seventeen courses are free right now. Prices may come later as the academy grows, so now is the best time to start.</p></details>
+            <details><summary>Is it free?</summary><p>Yes. All seventeen courses are free right now. Prices may come later as the academy grows, so now is a good time to start.</p></details>
             <details><summary>Do I need one account for everything?</summary><p>Not yet. Each course keeps its own account, because each one is its own app. Sign up inside the course you want to take.</p></details>
             <details><summary>Is CAF Guide official?</summary><p>No. CAF Guide is an unofficial study aid and is not connected to the Canadian Armed Forces or the Department of National Defence.</p></details>
             <details><summary>Something isn't working</summary><p>Use Submit feedback at the bottom of this page, or inside the course. Every message is read.</p></details>
           </div>
-          <div class="jr-end">
-            <span class="jr-ring" aria-hidden="true"></span>
-            <h2>Arrive: you, levelled up.</h2>
-            <p class="jr-now">All 17 courses are free today. Start before that changes.</p>
-            <button type="button" class="jr-btn" data-jump="every">Pick my first stop</button>
-          </div>
+        </section>
+
+        <section class="jr-end" data-stage="5">
+          <h2>Arrive: you, levelled up.</h2>
+          <p class="jr-text">Every course is free while the academy grows, with no card and no trial clock. Prices may come later. More stops are on the way.</p>
+          <button type="button" class="jr-btn" data-jump="skills">Pick my first skill</button>
         </section>
       </div>
 
       <aside class="jr-dock" aria-label="Outfit level">
-        <p class="jr-dock-lv">Outfit <span class="jr-n">1</span> of 5</p>
-        <p class="jr-dock-nm">Day one: onesies</p>
+        <div class="jr-dock-head">
+          <p class="jr-dock-nm"><span class="jr-dock-lv">Outfit <span class="jr-n">1</span>/5</span> <span><span class="jr-dock-name">Onesies</span><span class="jr-dock-leg">, day one</span></span></p>
+          <button type="button" class="jr-hi">Say hi</button>
+        </div>
         <div class="jr-pips">
           <button type="button" data-go="1" aria-label="Outfit 1: onesies"></button>
           <button type="button" data-go="2" aria-label="Outfit 2: weekend tees"></button>
@@ -91,7 +145,7 @@
           <button type="button" data-go="4" aria-label="Outfit 4: office wear"></button>
           <button type="button" data-go="5" aria-label="Outfit 5: suits"></button>
         </div>
-        <div class="jr-dock-row"><span class="jr-load" role="status">Loading the travellers</span><button type="button" class="jr-hi">Say hi</button></div>
+        <p class="jr-load" role="status">Loading the travellers</p>
       </aside>
     </div>
   </anvil-block>

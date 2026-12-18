@@ -179,8 +179,12 @@ Sign-up keeps the tick box (`legal.consent_field()` in Pages/Auth). Feedback = P
   server module is `ExampleItems.py` for that reason.
 - **The Journey (landing):** the engine sets `html.jr-on` while the landing shows, which turns the Shell's tokens to
   Sunset (header, menu, footer); Landing's `hide` event calls `YUJourney.stop()`, which removes it and frees the GPU.
-  In-page links are buttons (`data-jump="every|free"` -> `data-anchor`, `data-go="1..5"` -> that stage's section),
-  never `href="#x"` (the router would treat #x as a page). New outfits: edit LOOKS in blender-studio/ride/build.py,
+  In-page links are buttons (`data-jump="skills|journey|leg1..leg4"` -> `data-anchor`, `data-go="1..5"` -> that
+  stage's section, `data-try="1..5"` -> tries that outfit on while the `[data-pin]` section ("Your personal journey")
+  is on screen), never `href="#x"` (the router would treat #x as a page). Text rules on that page use `.jr .x`
+  selectors: plain `.x` on a `<p>` loses to `.ui p { margin }`. "Free for now" is said in the hero facts line and the
+  final section only, not on each card (the user's brief, 2026-12-18). On phones every text block over the 3D gets a
+  dark panel (text straight over the sun is unreadable); floating shapes stay right of/above the travellers. New outfits: edit LOOKS in blender-studio/ride/build.py,
   `blender -b -P ride/build.py -- guy|girl 1-5 --shot`, `python ride/shrink.py ride/out/*.glb`, copy to
   theme/assets/yu-<char>-<n>.glb and bump `MODELS_V` in journey3d.js (browsers cache the models).
 - **tools/assets.py rewrites all of anvil.yaml** (PyYAML re-dumps the inline `{order: 0, width: 200}` maps as blocks)

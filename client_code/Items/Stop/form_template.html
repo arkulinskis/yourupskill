@@ -1,7 +1,8 @@
 <a href="#landing" class="jr-stop">
-  <span class="jr-top"><anvil-component type="Label" name="lv" prop:role='["jr-lv"]' bind:text="'Level ' + self.item['rung']"></anvil-component><anvil-component type="Label" name="badge" prop:role='["jr-free"]' bind:text="self.item['badge']"></anvil-component></span>
+  <span class="jr-lvl"><span>Level</span><anvil-component type="Label" name="lv" prop:role='["jr-lv"]' bind:text="self.item['rung'].zfill(2)"></anvil-component></span>
   <h3 class="jr-name"><anvil-component type="Label" name="name" bind:text="self.item['name']"></anvil-component></h3>
+  <anvil-component type="Label" name="topic" prop:role='["jr-topic"]' bind:text="self.item['topic']"></anvil-component>
   <anvil-component type="Label" name="line" prop:role='["jr-line"]' bind:text="self.item['line']"></anvil-component>
-  <anvil-component type="Label" name="who" prop:role='["jr-who"]' bind:text="'For: ' + self.item['who']"></anvil-component>
-  <span class="jr-go"><span>Start at</span><anvil-component type="Label" name="sub" prop:role='["jr-addr"]' bind:text="self.item['sub']"></anvil-component><span aria-hidden="true">▸</span></span>
+  <span class="jr-who"><span class="jr-for">For</span><anvil-component type="Label" name="who" prop:role='["jr-who-t"]' bind:text="self.item['who']"></anvil-component></span>
+  <span class="jr-go"><span class="jr-cta">Start course<i class="ic ic-arrow" aria-hidden="true"></i></span><anvil-component type="Label" name="sub" prop:role='["jr-addr"]' bind:text="self.item['sub']"></anvil-component></span>
 </a>
