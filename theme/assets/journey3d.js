@@ -4,7 +4,8 @@
    made by blender-studio/ride/build.py), a striped sunset sun, floating shapes, sparks and a burst on each change.
    The mocap idle is calmed in the browser (tidyClip: calmest frame, a third of the motion, smoothed, half speed, upright).
    Each course card (.jr-stop[data-key]) gets a small 3D shape beside it (makeProp); click it and it is tossed onto the
-   platform at the travellers' feet, where it stays for the visit.
+   platform at the travellers' feet, where it stays for the visit, and the nearer traveller puts on a matching look
+   (makeLook: headphones for PowerPipes, a beret for Parapeet, a chef's hat for Topameal...), worn over every outfit.
    three.js 0.170 is bundled in theme/assets (three.module.min.js + GLTFLoader, BufferGeometryUtils, RoomEnvironment). */
 (function () {
   'use strict';
@@ -183,6 +184,25 @@
         const a = ((n * 0.618) % 1 - 0.5) * 2.6, r = 0.42 + (n % 4) * 0.2;
         return new THREE.Vector3(Math.sin(a) * r, 0, 0.25 + Math.cos(a) * r * 0.7);
       };
+      // skill looks: collecting a course's shape dresses the nearer traveller in something from that skill
+      const worn = { guy: {}, girl: {} }, handP = new THREE.Vector3();
+      const HEAD_SCALE = { guy: 1, girl: 0.94 };
+      const place = (c, it) => {
+        const g = live[c];
+        if (it.slot === 'hand') { if (it.obj.parent !== stage) stage.add(it.obj); return; }
+        if (g && g.bones.head) g.bones.head.add(it.obj);
+      };
+      const wear = (c, key) => {
+        const it = makeLook(THREE, key, HEAD_SCALE[c]);
+        if (!it) return;
+        const old = worn[c][it.slot];
+        if (old && old.obj.parent) old.obj.parent.remove(old.obj);
+        worn[c][it.slot] = it; place(c, it);
+        it.obj.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+        const s1 = it.obj.scale.x;
+        tween(it.obj, 0.5, (o, k) => o.scale.setScalar(Math.max(0.001, s1 * easeOut(k))));
+      };
+      const redress = c => { for (const slot in worn[c]) place(c, worn[c][slot]); };
       const gotEl = $('.jr-got');
       const toss = p => {
         p.tossed = true; const o = p.obj;
@@ -198,7 +218,9 @@
         }, q => {
           stage.attach(q); q.position.set(local.x, p.foot * s1, local.z); q.rotation.set(0, (p.i % 5 - 2) * 0.25, 0);   // face the viewer
           tween(q, 0.45, (w, k) => { w.position.y = p.foot * s1 + Math.abs(Math.sin(Math.PI * 2 * k)) * 0.06 * (1 - k); });
-          wave(local.x < 0 ? 'guy' : 'girl');
+          const who = local.x < 0 ? 'guy' : 'girl';
+          wear(who, p.card.dataset.key);
+          wave(who);
         });
       };
 
@@ -226,6 +248,8 @@
           const wave = waveClip && mixer.clipAction(waveClip);
           if (wave) { wave.setLoop(THREE.LoopOnce, 1); wave.clampWhenFinished = false; wave.timeScale = 0.8; }
           mixer.addEventListener('finished', e => { if (e.action === wave) { idle.reset().fadeIn(0.8).play(); wave.fadeOut(0.8); } });
+          const bone = re => { let b = null; g.scene.traverse(x => { if (!b && x.isBone && re.test(x.name)) b = x; }); return b; };
+          g.bones = { head: bone(/head$/i), hand: bone(/lefthand$/i) };   // the wave lifts the right hand, so held looks go in the left
           g.rig = { mixer, idle, wave };
           res(g);
         }, e => { got[id] = [e.loaded, e.total]; showProgress(); }, err => { delete cache[id]; rej(err); })));
@@ -249,6 +273,7 @@
         const old = live[c];
         if (old === g) return;
         live[c] = g;
+        redress(c);
         const h = hold[c];
         if (old) tween(old.scene, 0.45, (o, k) => { o.scale.setScalar(Math.max(0.001, 1 - k * k)); }, o => { if (live[c] !== old) h.remove(o); });
         g.scene.scale.setScalar(old ? 0.001 : 1); g.scene.rotation.y = 0;
@@ -340,9 +365,15 @@
           burstG.attributes.position.needsUpdate = true;
           burstM.opacity = Math.max(0, 1 - burstT / 1.4);
         }
+        for (const c in worn) {
+          const it = worn[c].hand, g = live[c];
+          if (!it || !g || !g.bones.hand) continue;
+          g.bones.hand.getWorldPosition(handP); stage.worldToLocal(handP);
+          it.obj.position.copy(handP); it.obj.rotation.set(0, hold[c].rotation.y, 0);
+        }
         R.render(S, cam);
       });
-      window.YUJourney.debug = { live, stage: () => trip.stage };
+      window.YUJourney.debug = { live, stage: () => trip.stage, wear, toss: key => { const p = props.find(q => q.card.dataset.key === key); if (p && !p.tossed) toss(p); } };
       return () => {
         R.setAnimationLoop(null);
         timers.forEach(clearTimeout);
@@ -437,6 +468,49 @@
     }
     const made = tracks.map(k => new k.x.t.constructor(k.x.t.name, Array.from(k.x.t.times), Array.from(k.out)));
     return new THREE.AnimationClip(clip.name, clip.duration, made);
+  }
+
+  /* A skill look for a course: { slot, obj }. Head looks are built in the head bone's frame (metres, Y up, Z forward,
+     origin at the base of the skull: the pacifier sits at 0, 0.017, 0.146), hand looks hang from the left wrist, upright. */
+  function makeLook(THREE, key, s) {
+    const g = new THREE.Group();
+    const mat = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.45, metalness: 0.15 }, o));
+    const add = (geo, m, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); g.add(o); return o; };
+    const rod = (a, b, r, m) => {   // a thin cylinder from point a to point b
+      const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A);
+      const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 8), m);
+      o.position.copy(A).add(B).multiplyScalar(0.5); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); g.add(o); return o;
+    };
+    const dark = mat(0x22182A, { roughness: 0.35 }), gold = mat(0xFFC94A, { metalness: 0.6, roughness: 0.3 });
+    const band = (m) => add(new THREE.TorusGeometry(0.122, 0.007, 8, 40, Math.PI), m, 0, 0.078, 0.012);
+    const cup = (x, m) => add(new THREE.CylinderGeometry(0.036, 0.036, 0.026, 20), m, x, 0.075, 0.014, 0, 0, Math.PI / 2);
+    const frames = (lens, rim) => {   // glasses: two lenses, a bridge and two arms back to the ears
+      [-1, 1].forEach(sx => { lens(sx * 0.034); rod([sx * 0.06, 0.092, 0.118], [sx * 0.072, 0.092, 0.02], 0.003, rim); });
+      rod([-0.012, 0.094, 0.122], [0.012, 0.094, 0.122], 0.003, rim);
+    };
+    let slot = 'head';
+    switch (key) {
+      case 'powerpipes': { slot = 'ears'; const m = mat(0x8FE3C8); band(dark); cup(0.122, m); cup(-0.122, m); break; }       // headphones
+      case 'salesobjections': case 'mrbigstage': { slot = 'ears'; const m = mat(key === 'mrbigstage' ? 0xFFB454 : 0xFF8A7A);   // headset with a boom mic
+        band(dark); cup(0.122, m); rod([0.12, 0.06, 0.03], [0.04, 0.02, 0.14], 0.004, dark); add(new THREE.SphereGeometry(0.012, 10, 8), m, 0.04, 0.02, 0.142); break; }
+      case 'parapeet': add(new THREE.SphereGeometry(0.118, 24, 12), mat(0xC8434F, { roughness: 0.8 }), 0.015, 0.192, -0.005, 0, 0, -0.22).scale.set(1, 0.32, 1.02);   // beret
+        add(new THREE.CylinderGeometry(0.006, 0.008, 0.02, 8), mat(0xC8434F), 0.008, 0.232, -0.005); break;
+      case 'topameal': { const w = mat(0xFBF6F0, { roughness: 0.85 });   // chef's hat
+        add(new THREE.CylinderGeometry(0.1, 0.098, 0.075, 24), w, 0, 0.19, 0.0); add(new THREE.SphereGeometry(0.118, 20, 12), w, 0, 0.262, 0.0).scale.set(1, 0.62, 1); break; }
+      case 'csuitecoach': add(new THREE.CylinderGeometry(0.088, 0.088, 0.04, 24, 1, true), gold, 0, 0.212, 0, 0, 0, 0).material.side = THREE.DoubleSide;   // a small gold crown
+        for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5; add(new THREE.ConeGeometry(0.014, 0.036, 6), gold, Math.sin(a) * 0.084, 0.248, Math.cos(a) * 0.084); } break;
+      case 'sayback': slot = 'eyes'; frames(x => add(new THREE.BoxGeometry(0.05, 0.03, 0.008), mat(0x1A1620, { roughness: 0.1, metalness: 0.5 }), x, 0.09, 0.122), dark); break;   // driving sunglasses
+      case 'masterinvestor': slot = 'eyes'; frames(x => add(new THREE.TorusGeometry(0.022, 0.003, 8, 24), gold, x, 0.09, 0.122), gold); break;   // gold round spectacles
+      case 'aiexpert': { slot = 'eyes'; const v = add(new THREE.CylinderGeometry(0.128, 0.128, 0.036, 32, 1, true, -1.15, 2.3),   // AR visor
+        mat(0xC9A7FF, { transparent: true, opacity: 0.6, emissive: 0xC9A7FF, emissiveIntensity: 0.35, side: THREE.DoubleSide, roughness: 0.1 }), 0, 0.09, 0.0); v.renderOrder = 2; break; }
+      case 'dealcraft': slot = 'hand'; add(new THREE.BoxGeometry(0.08, 0.24, 0.32), mat(0x6B3E2E, { roughness: 0.6 }), 0, -0.25, 0);   // briefcase by the handle
+        add(new THREE.TorusGeometry(0.035, 0.008, 8, 16, Math.PI), dark, 0, -0.13, 0, 0, Math.PI / 2, 0); add(new THREE.BoxGeometry(0.084, 0.012, 0.3), gold, 0, -0.2, 0); break;
+      case 'osinty': slot = 'hand'; rod([0, -0.04, 0.02], [0, -0.17, 0.05], 0.012, dark);   // magnifying glass
+        add(new THREE.TorusGeometry(0.055, 0.009, 10, 28), mat(0xC9A7FF), 0, -0.23, 0.065); add(new THREE.CircleGeometry(0.052, 24), mat(0xBFE3FF, { transparent: true, opacity: 0.45, side: THREE.DoubleSide }), 0, -0.23, 0.065); break;
+      default: return null;
+    }
+    if (slot !== 'hand') g.scale.setScalar(s);
+    return { slot: slot === 'hand' ? 'hand' : slot, obj: g };
   }
 
   /* A small low-poly object for each course, about one unit tall, centred on its origin. */

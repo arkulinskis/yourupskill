@@ -429,9 +429,10 @@ db_schema:
     server: full
     title: Users
 metadata:
-  description: "Eighteen focused courses and practice apps, from leadership, sales and AI engineering to investing, languages, singing and relationships, each at its own address."
-  logo_img: "asset:icon-512.png"
-  title: "YourUpskill: 18 practical courses, one address each"
+  description: Eighteen focused courses and practice apps, from leadership, sales and AI engineering to investing, languages,
+    singing and relationships, each at its own address.
+  logo_img: asset:icon-512.png
+  title: 'YourUpskill: 18 practical courses, one address each'
 name: YourUpskill
 native_deps:
   head_html: |
@@ -474,8 +475,8 @@ native_deps:
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
-    <link id="ui-favicon" rel="icon" type="image/svg+xml" href="_/theme/icon.svg?v=237cfbc9ef">
-    <link rel="apple-touch-icon" href="_/theme/icon-180.png?v=009afd7ac7">
+    <link id="ui-favicon" rel="icon" type="image/svg+xml" href="_/theme/icon.svg?v=819ef0078e">
+    <link rel="apple-touch-icon" href="_/theme/icon-180.png?v=846d46c284">
     <script>
     /* Keep our tab icon: Anvil adds its own <link rel="icon">, so drop any other icon link. */
     (function () {
@@ -494,7 +495,7 @@ native_deps:
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="gkv3g7j" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=8f508d76cd">
     <link rel="stylesheet" href="_/theme/app.css?v=c15fa8ff90">
-    <script src="_/theme/journey3d.js?v=f4cc17a1fc"></script>
+    <script src="_/theme/journey3d.js?v=1b2819ab0c"></script>
     <script src="_/theme/app-kit.js?v=c02a83ca88"></script>
 package_name: YourUpskill
 runtime_options:

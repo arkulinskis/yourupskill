@@ -57,6 +57,10 @@
     await new Promise((r) => setTimeout(r, 400));
     $('[data-try="2"]').click();
     await until(() => $('[data-try="2"]').getAttribute('aria-pressed') === 'true' && /Weekend tees/.test($('.jr-dock-name').textContent), 'trying on weekend tees in Your personal journey');
+    if (window.YUJourney.debug && window.YUJourney.debug.toss) {
+      window.YUJourney.debug.toss('topameal');
+      await until(() => /1 of \d+ collected/.test($('.jr-got').textContent), 'collecting a course shape counts it (and dresses a traveller)', 30000);
+    }
     scrollTo(0, 0);
     const res = await fetch('/ai', { redirect: 'manual' });
     ok(res.type === 'opaqueredirect' || res.status === 302, 'redirect: /ai answers with a redirect');
