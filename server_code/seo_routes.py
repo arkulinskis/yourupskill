@@ -15,9 +15,9 @@ except ImportError:  # seo.py imports this file outside Anvil to render previews
 
 SEO = {
  "name": "YourUpskill",
- "title": "YourUpskill: 17 practical courses, one address each",
- "tagline": "Seventeen practical skills. One ladder.",
- "description": "Seventeen focused courses and practice apps, from leadership, sales, speaking and AI engineering to investing, languages and singing, each at its own address.",
+ "title": "YourUpskill: 18 practical courses, one address each",
+ "tagline": "Eighteen practical skills. One journey.",
+ "description": "Eighteen focused courses and practice apps, from leadership, sales and AI engineering to investing, languages, singing and relationships, each at its own address.",
  "keywords": [
   "online training courses",
   "free professional courses",
@@ -39,21 +39,21 @@ SEO = {
  "category": "EducationalApplication",
  "audience": "Professionals and learners who want a focused, practical course: engineers, product people, founders, salespeople, testers, investors, CAF applicants, language learners and beginner singers",
  "about": [
-  "YourUpskill is the home of seventeen focused training and practice apps. C-Suite Coach covers executive leadership, Product Expert product leadership, Dealcraft business development, Sales Objections Trainer objection handling with 1,000 voiced buyer objections, Marguru marketing with copy-ready AI prompts, and MrBigStage public speaking on a VR or on-screen stage. AI Expert teaches AI engineering, QA Mastery testing and quality, Osinty open-source intelligence, and Jev Buddy the Jev AI decision model. Master Investor teaches investing from first fund to quant, Business Buddy how to open a small business in Montréal, and CAF Guide is an unofficial study aid for the Canadian Armed Forces.",
-  "Four practice apps sit on the track Speak, sing and cook. PowerPipes is a singing game: you hit the notes on a 40-stop road trip across America, and nothing is recorded. Parapeet teaches everyday French, Spanish and Italian phrases in ten moods. Spoken Miles gives hands-free 45-minute audio lessons for the car in Spanish, French or Italian. Topameal plans a week of one-pan dinners over rice, pasta or potatoes with one shopping list.",
+  "YourUpskill is the home of eighteen focused training and practice apps. C-Suite Coach covers executive leadership, Product Expert product leadership, Dealcraft business development, Sales Objections Trainer objection handling with 1,000 voiced buyer objections, Marguru marketing with copy-ready AI prompts, and MrBigStage public speaking on a VR or on-screen stage. AI Expert teaches AI engineering, QA Mastery testing and quality, Osinty open-source intelligence, and Jev Buddy the Jev AI decision model. Master Investor teaches investing from first fund to quant, Business Buddy how to open a small business in Montréal, and CAF Guide is an unofficial study aid for the Canadian Armed Forces.",
+  "Five practice apps sit on the track Speak, sing, cook and love. PowerPipes is a singing game: you hit the notes on a 40-stop road trip across America, and nothing is recorded. Parapeet teaches everyday French, Spanish and Italian phrases in ten moods. Spoken Miles gives hands-free 45-minute audio lessons for the car in Spanish, French or Italian. Topameal plans a week of one-pan dinners over rice, pasta or potatoes with one shopping list. Twoinlove helps adults 25 and over in any kind of couple untangle what keeps going wrong, box old hurts and grow together with small weekly habits.",
   "Most courses live at their own address on yourupskill.com, for example aiexpert.yourupskill.com or powerpipes.yourupskill.com; Parapeet, Spoken Miles and Topameal kept their own domains (parapeet.com, spokenmiles.com, topameal.com). Short links such as yourupskill.com/ai or yourupskill.com/phrases lead to the right one. Product Expert, Dealcraft, AI Expert, QA Mastery, Jev Buddy, Master Investor, Business Buddy, PowerPipes, Parapeet and Topameal are free; each course explains on its own pages what, if anything, costs money."
  ],
  "features": [
-  "Seventeen courses on one ladder, each at its own address",
+  "Eighteen courses on one journey, each at its own address",
   "Short links: yourupskill.com/ai, /qa, /deals, /invest, /phrases and more",
-  "Course list filtered by track: lead and sell, build and test, money and service, speak, sing and cook",
+  "Course list filtered by track: lead and sell, build and test, money and service, speak, sing, cook and love",
   "Ten completely free courses",
   "Works in the browser on phone, tablet or computer"
  ],
  "faq": [
   [
    "Is YourUpskill free?",
-   "Product Expert, Dealcraft, AI Expert, QA Mastery, Jev Buddy, Master Investor, Business Buddy, PowerPipes, Parapeet and Topameal are free. The other courses explain on their own pages what, if anything, costs money."
+   "Product Expert, Dealcraft, AI Expert, QA Mastery, Jev Buddy, Master Investor, Business Buddy, PowerPipes, Parapeet, Topameal and Twoinlove are free. The other courses explain on their own pages what, if anything, costs money."
   ],
   [
    "Do I need one account for everything?",
