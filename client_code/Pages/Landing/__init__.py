@@ -6,15 +6,16 @@ from ... import catalog, state
 
 
 class Landing(LandingTemplate):
-    """#landing, the hub's front page: the ladder of thirteen courses (hero), short addresses, the course list with track
+    """#landing, the hub's front page: the ladder of seventeen courses (hero), short addresses, the course list with track
     filters, how the courses work, FAQ. Every course link goes through the hub's redirect (/<key>), never straight to
-    the subdomain, so visits are counted and an admin can point them at the .anvil.app addresses while a subdomain
+    the subdomain or own domain, so visits are counted and an admin can point them at the .anvil.app addresses while a subdomain
     isn't connected yet."""
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
         self.ladder_panel.items = catalog.items()
-        self._segs = {"all": self.t_all, "lead": self.t_lead, "tech": self.t_tech, "life": self.t_life}
+        self._segs = {"all": self.t_all, "lead": self.t_lead, "tech": self.t_tech, "life": self.t_life,
+                      "everyday": self.t_everyday}
         self._show("all")
 
     def _show(self, track):
@@ -40,6 +41,10 @@ class Landing(LandingTemplate):
     @handle("t_life", "click")
     def t_life_click(self, **event_args):
         self._show("life")
+
+    @handle("t_everyday", "click")
+    def t_everyday_click(self, **event_args):
+        self._show("everyday")
 
     @handle("browse_button", "click")
     def browse_button_click(self, **event_args):

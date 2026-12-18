@@ -36,15 +36,19 @@
   try {
     // ---- landing (visitors)
     await page('#landing', () => $('.lp-hero'), 'landing');
-    await until(() => $$('.yu-rung').length === 13, 'thirteen rungs on the ladder');
+    await until(() => $$('.yu-rung').length === 17, 'seventeen rungs on the ladder');
     ok($$('.yu-rung').every((a) => /^\/[a-z]+$/.test(a.getAttribute('href'))), 'landing: every rung links through the hub redirect (/key)');
     ok($('.yu-rung[href="/dealcraft"]') && /dealcraft/.test($('.yu-rung[href="/dealcraft"]').textContent), 'landing: a rung shows its subdomain');
-    ok($$('.yu-course').length === 13 && /13 courses/.test($('.anvil-role-yu-count').textContent), 'landing: thirteen course cards');
+    ok(/parapeet\.com/.test($('.yu-rung[href="/parapeet"]').textContent), 'landing: an own-domain rung shows its domain');
+    ok($$('.yu-course').length === 17 && /17 courses/.test($('.anvil-role-yu-count').textContent), 'landing: seventeen course cards');
     await click('.yu-tracks button', 'Build and test');
     await until(() => $$('.yu-course').length === 4, 'filtered to four');
     ok(/4 courses/.test($('.anvil-role-yu-count').textContent) && $('.yu-course[href="/qamastery"]'), 'landing: track filter shows the four technical courses');
+    await click('.yu-tracks button', 'Speak, sing and cook');
+    await until(() => $$('.yu-course').length === 4 && $('.yu-course[href="/topameal"]'), 'filtered to the everyday four');
+    ok(/topameal\.com/.test($('.yu-course[href="/topameal"]').textContent), 'landing: an own-domain card shows its domain');
     await click('.yu-tracks button', 'All courses');
-    await until(() => $$('.yu-course').length === 13, 'all again');
+    await until(() => $$('.yu-course').length === 17, 'all again');
     ok(true, 'landing: All courses brings back the full list');
     const res = await fetch('/ai', { redirect: 'manual' });
     ok(res.type === 'opaqueredirect' || res.status === 302, 'redirect: /ai answers with a redirect');
@@ -68,8 +72,8 @@
     ok($('.anvil-role-avatar button') && /FT/.test($('.anvil-role-avatar button').textContent), 'header: account button with initials');
 
     // ---- home: the course cards for signed-in people
-    await page('#home', () => $$('.yu-course').length === 13, 'home');
-    ok($('.yu-course[href="/cafguide"]'), 'home: the thirteen courses as links through the redirect');
+    await page('#home', () => $$('.yu-course').length === 17, 'home');
+    ok($('.yu-course[href="/cafguide"]'), 'home: the seventeen courses as links through the redirect');
 
     // ---- profile: change the name
     await page('#profile', () => $('.pf-grid'), 'profile');

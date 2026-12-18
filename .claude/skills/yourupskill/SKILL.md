@@ -1,17 +1,19 @@
 ---
 name: yourupskill
-description: Context, workflow and recipes for YourUpskill (folder yourupskill), the user's Anvil app built as native Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPanels). The yourupskill.com hub: lists the ten YourUpskill courses and redirects /<key> and /<alias> to <key>.yourupskill.com, counting visits. Load this before any feature request, bug fix, restyle, content change or deploy for this app.
+description: Context, workflow and recipes for YourUpskill (folder yourupskill), the user's Anvil app built as native Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPanels). The yourupskill.com hub: lists the seventeen YourUpskill courses and redirects /<key> and /<alias> to <key>.yourupskill.com (or a course's own domain), counting visits. Load this before any feature request, bug fix, restyle, content change or deploy for this app.
 ---
 
 # YourUpskill: working on the app
 
 **What it is:** the front door of the YourUpskill academy (brand made 2026-12-06; not Addanapp or Arkvital
-branding on the page itself, only the standard footer lines). Visitors see a ladder of thirteen courses and a course
+branding on the page itself, only the standard footer lines). Visitors see a ladder of seventeen courses and a course
 list; every course link goes to `/<key>` (server route, 302) which counts the visit in `clicks` and sends them to
-`https://<key>.yourupskill.com/`, or to the course's .anvil.app address when Admin -> Courses is set to that.
-Accounts exist only for the admin. The thirteen courses are separate apps (keys in APP_MAKER/apps.json: csuitecoach,
+`https://<key>.yourupskill.com/`, or to the course's .anvil.app address when Admin -> Courses is set to that;
+own-domain courses (parapeet.com, spokenmiles.com, topameal.com) always go to their domain.
+Accounts exist only for the admin. The seventeen courses are separate apps (keys in APP_MAKER/apps.json: csuitecoach,
 productexpert, dealcraft, salesobjections, marguru, aiexpert, qamastery, osinty, masterinvestor, guild = CAF Guide,
-subdomain `cafguide`, mrbigstage, jevbuddy, businessbuddy; the last three added 2026-12-09).
+subdomain `cafguide`, mrbigstage, jevbuddy, businessbuddy (added 2026-12-09); powerpipes (powerpipes.yourupskill.com), parapeet, sayback =
+Spoken Miles, topameal (own domains), added 2026-12-18 on the track "Speak, sing and cook").
 
 **Where it lives:**
 - Folder `C:\Users\arkvi\Documents\CLAUDE\yourupskill\` = the git clone of **github.com/arkulinskis/yourupskill**, branch `master`.

@@ -6,7 +6,7 @@ from ... import state
 
 class CourseCard(CourseCardTemplate):
     """A course in the course list (landing and #home). item = a row from catalog.items(). The whole card is one
-    link through the hub's redirect (/<key> -> <key>.yourupskill.com)."""
+    link through the hub's redirect (/<key> -> <key>.yourupskill.com or the course's own domain)."""
 
     def __init__(self, **properties):
         super().__init__(**properties)

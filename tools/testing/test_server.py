@@ -141,9 +141,13 @@ ENDPOINTS = anvil.server.ENDPOINTS
 _cat = {}
 exec(compile((PROJECT / "client_code" / "catalog.py").read_text(encoding="utf-8"), "catalog", "exec"), _cat)
 assert [c["key"] for c in _cat["COURSES"]] == list(R.COURSES), "catalog.py and Redirects.py list the same courses, same order"
-assert all(R.COURSES[c["key"]][0] == c["alias"] and R.COURSES[c["key"]][1] == c["name"] for c in _cat["COURSES"])
-assert len(set(R.COURSES) | {a for a, _, _ in R.COURSES.values()}) == 2 * len(R.COURSES), "keys and aliases are all different"
-for key, (alias, name, url) in R.COURSES.items():
+assert all(R.COURSES[c["key"]][0] == c["alias"] and R.COURSES[c["key"]][1] == c["name"] and R.COURSES[c["key"]][2] == c["home"]
+           for c in _cat["COURSES"]), "same alias, name and own domain on both sides"
+assert len(set(R.COURSES) | {a for a, _, _, _ in R.COURSES.values()}) == 2 * len(R.COURSES), "keys and aliases are all different"
+assert all(bool(home) != bool(url) for _, _, home, url in R.COURSES.values()), "a course has an own domain or an .anvil.app address"
+assert {c["track"] for c in _cat["COURSES"]} <= {t for t, _ in _cat["TRACKS"]}, "every course is on a known track"
+assert _cat["address"](_cat["find"]("phrases")) == "parapeet.com" and _cat["address"](_cat["find"]("qa")) == "qamastery.yourupskill.com"
+for key, (alias, name, home, url) in R.COURSES.items():
     for path in ("/" + key, "/" + alias):
         assert path in ENDPOINTS, path
 r = ENDPOINTS["/dealcraft"]()
@@ -151,6 +155,11 @@ assert r.status == 302 and r.headers["Location"] == "https://dealcraft.yourupski
 r = ENDPOINTS["/ai"]()
 assert r.headers["Location"] == "https://aiexpert.yourupskill.com/", "aliases go to the course's subdomain"
 assert T.clicks.get(course="dealcraft")["n"] == 1 and T.clicks.get(course="aiexpert")["n"] == 1
+assert ENDPOINTS["/sing"]().headers["Location"] == "https://powerpipes.yourupskill.com/"
+assert ENDPOINTS["/drive"]().headers["Location"] == "https://spokenmiles.com/", "own-domain courses go to their domain"
+assert ENDPOINTS["/topameal"]().headers["Location"] == "https://topameal.com/"
+for k in ("powerpipes", "sayback", "topameal"):
+    T.clicks.get(course=k).delete()
 ENDPOINTS["/deals"]()
 assert T.clicks.get(course="dealcraft")["n"] == 2 and len(T.clicks.search()) == 2, "one row per course per day"
 R.count("dealcraft", now.date() - dt.timedelta(days=40))
@@ -161,9 +170,13 @@ d = call("admin_courses")
 assert d["mode"] == "subdomain" and d["month"] == 3 and d["total"] == 4
 row = [c for c in d["courses"] if c["key"] == "dealcraft"][0]
 assert row["month"] == 2 and row["total"] == 3 and row["target"] == "dealcraft.yourupskill.com"
+assert [c for c in d["courses"] if c["key"] == "parapeet"][0]["target"] == "parapeet.com"
 bad(call("set_redirect_mode", "elsewhere"))
 ok(call("set_redirect_mode", "anvil"))
 assert ENDPOINTS["/caf"]().headers["Location"] == "https://caf-guide.anvil.app/", "anvil mode uses the .anvil.app address"
+assert ENDPOINTS["/phrases"]().headers["Location"] == "https://parapeet.com/", "own domains ignore the mode"
+assert R.target("powerpipes") == "https://powerpipes.anvil.app/"
+T.clicks.get(course="parapeet").delete()
 assert call("admin_overview")["visits"] == 4
 ok(call("set_redirect_mode", "subdomain"))
 assert ENDPOINTS["/cafguide"]().headers["Location"] == "https://cafguide.yourupskill.com/"

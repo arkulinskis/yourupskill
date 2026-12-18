@@ -1,7 +1,9 @@
-"""The redirector: yourupskill.com/<key> or /<alias> -> https://<key>.yourupskill.com/ (302, counted per day).
+"""The redirector: yourupskill.com/<key> or /<alias> -> the course's address (302, counted per day).
 
+A course's address is https://<key>.yourupskill.com/, or its own domain for the three that kept one (parapeet.com, ...).
 While a course's subdomain isn't connected yet, an admin can switch the hub to send visitors to the courses'
-.anvil.app addresses instead (Admin -> Courses). The keys and aliases match client_code/catalog.py (tested).
+.anvil.app addresses instead (Admin -> Courses); own-domain courses always go to their domain. The keys, aliases and
+domains match client_code/catalog.py (tested).
 """
 import datetime as dt
 
@@ -12,21 +14,25 @@ from anvil.tables import app_tables
 from . import common as C
 
 DOMAIN = "yourupskill.com"
-# key: (alias, name, the course's own .anvil.app address)
+# key: (alias, name, own domain or None, the course's .anvil.app address or None)
 COURSES = {
-    "csuitecoach": ("csuite", "C-Suite Coach", "https://csuite-coach.anvil.app"),
-    "productexpert": ("product", "Product Expert", "https://productexpert.anvil.app"),
-    "dealcraft": ("deals", "Dealcraft", "https://dealcraft.anvil.app"),
-    "salesobjections": ("objections", "Sales Objections Trainer", "https://salesobjections.anvil.app"),
-    "marguru": ("marketing", "Marguru", "https://marguru.anvil.app"),
-    "mrbigstage": ("speaking", "MrBigStage", "https://mrbigstage.anvil.app"),
-    "aiexpert": ("ai", "AI Expert", "https://aiexpert.anvil.app"),
-    "qamastery": ("qa", "QA Mastery", "https://qa-mastery.anvil.app"),
-    "osinty": ("osint", "Osinty", "https://osinty.anvil.app"),
-    "jevbuddy": ("jev", "Jev Buddy", "https://jev-buddy.anvil.app"),
-    "masterinvestor": ("invest", "Master Investor", "https://master-investor.anvil.app"),
-    "cafguide": ("caf", "CAF Guide", "https://caf-guide.anvil.app"),
-    "businessbuddy": ("business", "Business Buddy", "https://business-buddy.anvil.app"),
+    "csuitecoach": ("csuite", "C-Suite Coach", None, "https://csuite-coach.anvil.app"),
+    "productexpert": ("product", "Product Expert", None, "https://productexpert.anvil.app"),
+    "dealcraft": ("deals", "Dealcraft", None, "https://dealcraft.anvil.app"),
+    "salesobjections": ("objections", "Sales Objections Trainer", None, "https://salesobjections.anvil.app"),
+    "marguru": ("marketing", "Marguru", None, "https://marguru.anvil.app"),
+    "mrbigstage": ("speaking", "MrBigStage", None, "https://mrbigstage.anvil.app"),
+    "aiexpert": ("ai", "AI Expert", None, "https://aiexpert.anvil.app"),
+    "qamastery": ("qa", "QA Mastery", None, "https://qa-mastery.anvil.app"),
+    "osinty": ("osint", "Osinty", None, "https://osinty.anvil.app"),
+    "jevbuddy": ("jev", "Jev Buddy", None, "https://jev-buddy.anvil.app"),
+    "masterinvestor": ("invest", "Master Investor", None, "https://master-investor.anvil.app"),
+    "cafguide": ("caf", "CAF Guide", None, "https://caf-guide.anvil.app"),
+    "businessbuddy": ("business", "Business Buddy", None, "https://business-buddy.anvil.app"),
+    "powerpipes": ("sing", "PowerPipes", None, "https://powerpipes.anvil.app"),
+    "parapeet": ("phrases", "Parapeet", "parapeet.com", None),
+    "sayback": ("drive", "Spoken Miles", "spokenmiles.com", None),
+    "topameal": ("dinner", "Topameal", "topameal.com", None),
 }
 MODES = ("subdomain", "anvil")
 
@@ -37,9 +43,11 @@ def mode():
 
 
 def target(key, how=None):
-    how = how or mode()
-    if how == "anvil":
-        return COURSES[key][2] + "/"
+    alias, name, home, anvil_url = COURSES[key]
+    if home:
+        return "https://%s/" % home
+    if (how or mode()) == "anvil" and anvil_url:
+        return anvil_url + "/"
     return "https://%s.%s/" % (key, DOMAIN)
 
 
@@ -70,7 +78,7 @@ def _handler(key):
 
 _route = getattr(anvil.server, "route", None)
 if _route is not None:
-    for _key, (_alias, _name, _url) in COURSES.items():
+    for _key, (_alias, _name, _home, _url) in COURSES.items():
         _route("/" + _key)(_handler(_key))
         _route("/" + _alias)(_handler(_key))
 
@@ -89,7 +97,7 @@ def admin_courses():
     how = mode()
     rows = [{"key": k, "name": name, "alias": alias, "month": month.get(k, 0), "total": total.get(k, 0),
              "target": target(k, how).rstrip("/").replace("https://", "")}
-            for k, (alias, name, url) in COURSES.items()]
+            for k, (alias, name, home, url) in COURSES.items()]
     return {"mode": how, "courses": rows, "month": sum(month.values()), "total": sum(total.values())}
 
 
