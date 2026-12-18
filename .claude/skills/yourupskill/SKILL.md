@@ -185,7 +185,12 @@ Sign-up keeps the tick box (`legal.consent_field()` in Pages/Auth). Feedback = P
   is on screen), never `href="#x"` (the router would treat #x as a page). Text rules on that page use `.jr .x`
   selectors: plain `.x` on a `<p>` loses to `.ui p { margin }`. "Free for now" is said in the hero facts line and the
   final section only, not on each card (the user's brief, 2026-12-18). On phones every text block over the 3D gets a
-  dark panel (text straight over the sun is unreadable); floating shapes stay right of/above the travellers. New outfits: edit LOOKS in blender-studio/ride/build.py,
+  dark panel (text straight over the sun is unreadable); floating shapes stay right of/above the travellers.
+  **Skill looks** (makeLook in journey3d.js): a tossed course shape dresses the nearer traveller (head looks on the
+  head bone: metres, Y up, Z forward, eyes about y 0.09 z 0.12, top of head y 0.2; held looks follow the LEFT hand,
+  because the wave lifts the right). One look per slot (head, ears, eyes, hand), re-attached on every outfit change.
+  Courses without a look (e.g. Twoinlove, Product Expert) just land at the feet: add a `case` to makeLook.
+  Test hook: `YUJourney.debug.toss('<key>')`. New outfits: edit LOOKS in blender-studio/ride/build.py,
   `blender -b -P ride/build.py -- guy|girl 1-5 --shot`, `python ride/shrink.py ride/out/*.glb`, copy to
   theme/assets/yu-<char>-<n>.glb and bump `MODELS_V` in journey3d.js (browsers cache the models).
 - **tools/assets.py rewrites all of anvil.yaml** (PyYAML re-dumps the inline `{order: 0, width: 200}` maps as blocks)

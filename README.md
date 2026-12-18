@@ -24,6 +24,8 @@ Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPane
   (three steps with small line drawings), Your personal journey (try on any of the five outfits; collected shapes
   counter), Why YourUpskill, final call. The scene is calmer: fewer floating shapes, a low dark plinth, contact shadows,
   a ring of light on each level-up, travellers larger; hovering a card lifts its 3D shape.
+  Skill looks: collecting a course's shape puts something from that skill on the nearer traveller (headphones,
+  headset, beret, chef's hat, crown, sunglasses, gold glasses, AR visor, briefcase, magnifier), kept through outfits.
   The 3D: theme/assets/journey3d.js + bundled three.js 0.170 + ten models yu-<guy|girl>-<1..5>.glb (about 2.7 MB each,
   only the current and next outfit load), made in Blender by blender-studio/ride/build.py.
 - Short addresses: `yourupskill.com/<key>` and `yourupskill.com/<alias>` answer with a 302 to
