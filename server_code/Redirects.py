@@ -30,6 +30,7 @@ COURSES = {
     "osinty": ("osint", "Osinty", None, "https://osinty.anvil.app"),
     "productexpert": ("product", "Product Expert", None, "https://productexpert.anvil.app"),
     "dealcraft": ("deals", "Dealcraft", None, "https://dealcraft.anvil.app"),
+    "innovationlead": ("innovation", "Innovation Lead", None, "https://innovationlead.anvil.app"),
     "salesobjections": ("objections", "Sales Objections Trainer", None, "https://salesobjections.anvil.app"),
     "marguru": ("marketing", "Marguru", None, "https://marguru.anvil.app"),
     "mrbigstage": ("speaking", "MrBigStage", None, "https://mrbigstage.anvil.app"),

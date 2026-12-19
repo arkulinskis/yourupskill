@@ -503,6 +503,7 @@
       case 'masterinvestor': slot = 'eyes'; frames(x => add(new THREE.TorusGeometry(0.022, 0.003, 8, 24), gold, x, 0.09, 0.122), gold); break;   // gold round spectacles
       case 'aiexpert': { slot = 'eyes'; const v = add(new THREE.CylinderGeometry(0.128, 0.128, 0.036, 32, 1, true, -1.15, 2.3),   // AR visor
         mat(0xC9A7FF, { transparent: true, opacity: 0.6, emissive: 0xC9A7FF, emissiveIntensity: 0.35, side: THREE.DoubleSide, roughness: 0.1 }), 0, 0.09, 0.0); v.renderOrder = 2; break; }
+      case 'innovationlead': slot = 'hand'; add(new THREE.BoxGeometry(0.02, 0.16, 0.16), mat(0xF2B705, { roughness: 0.7 }), 0, -0.14, 0); break;   // a sticky note in hand
       case 'dealcraft': slot = 'hand'; add(new THREE.BoxGeometry(0.08, 0.24, 0.32), mat(0x6B3E2E, { roughness: 0.6 }), 0, -0.25, 0);   // briefcase by the handle
         add(new THREE.TorusGeometry(0.035, 0.008, 8, 16, Math.PI), dark, 0, -0.13, 0, 0, Math.PI / 2, 0); add(new THREE.BoxGeometry(0.084, 0.012, 0.3), gold, 0, -0.2, 0); break;
       case 'osinty': slot = 'hand'; rod([0, -0.04, 0.02], [0, -0.17, 0.05], 0.012, dark);   // magnifying glass
@@ -539,6 +540,7 @@
       case 'osinty': add(new THREE.TorusGeometry(0.3, 0.06, 10, 28), A, 0, 0.6); add(C(0.28, 0.28, 0.02, 24), Gl, 0, 0.6, 0, Math.PI / 2); add(C(0.06, 0.07, 0.45, 8), D, 0.32, 0.18, 0, 0, 0, 0.7); break; // magnifier
       case 'productexpert': add(C(0.18, 0.2, 0.6), Wh, 0, 0.45); add(new THREE.ConeGeometry(0.18, 0.3, 16), A, 0, 0.9); add(Sp(0.07), Gl, 0, 0.55, 0.17);
         [0, 1, 2].forEach(i => add(B(0.04, 0.2, 0.2), A, Math.sin(i * 2.09) * 0.2, 0.2, Math.cos(i * 2.09) * 0.2, 0, i * 2.09, 0)); break; // rocket
+      case 'innovationlead': [0, 1, 2].forEach(i => add(B(0.18, 0.5 - i * 0.14, 0.18), Wh, -0.24 + i * 0.24, (0.5 - i * 0.14) / 2)); add(B(0.32, 0.03, 0.32), G, 0.15, 0.62, 0, 0, 0.3, 0.12); break; // roadmap bars + sticky note
       case 'dealcraft': add(B(0.75, 0.5, 0.25), A, 0, 0.25); add(new THREE.TorusGeometry(0.12, 0.035, 8, 16, Math.PI), D, 0, 0.5); add(B(0.75, 0.04, 0.26), D, 0, 0.32); break; // briefcase
       case 'salesobjections': { const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(0.38, 0.2, 0.36, 0.75); s.lineTo(-0.36, 0.75); s.quadraticCurveTo(-0.38, 0.2, 0, 0);
         add(new THREE.ExtrudeGeometry(s, { depth: 0.12, bevelEnabled: false }), A, 0, 0, -0.06); add(star(0.15, 0.07, 0.04), Wh, 0, 0.42, 0.08); break; } // shield
