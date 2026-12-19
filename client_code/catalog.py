@@ -98,8 +98,12 @@ COURSES = [
 ]
 
 
+# a course whose subdomain is not its key; same map in server_code/Redirects.py
+SUBDOMAIN = {"innovationlead": "innovation"}
+
+
 def subdomain(key):
-    return "%s.%s" % (key, DOMAIN)
+    return "%s.%s" % (SUBDOMAIN.get(key, key), DOMAIN)
 
 
 def address(course):

@@ -157,6 +157,8 @@ assert r.headers["Location"] == "https://aiexpert.yourupskill.com/", "aliases go
 assert T.clicks.get(course="dealcraft")["n"] == 1 and T.clicks.get(course="aiexpert")["n"] == 1
 assert ENDPOINTS["/sing"]().headers["Location"] == "https://powerpipes.yourupskill.com/"
 assert ENDPOINTS["/drive"]().headers["Location"] == "https://spokenmiles.com/", "own-domain courses go to their domain"
+assert R.SUBDOMAIN == _cat["SUBDOMAIN"], "same subdomain overrides on both sides"
+assert R.target("innovationlead", "subdomain") == "https://innovation.yourupskill.com/", "innovationlead lives at innovation.yourupskill.com"
 assert ENDPOINTS["/topameal"]().headers["Location"] == "https://topameal.com/"
 assert ENDPOINTS["/love"]().headers["Location"] == "https://twoinlove.yourupskill.com/"
 for k in ("powerpipes", "sayback", "topameal", "twoinlove"):

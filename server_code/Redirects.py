@@ -36,6 +36,8 @@ COURSES = {
     "mrbigstage": ("speaking", "MrBigStage", None, "https://mrbigstage.anvil.app"),
     "csuitecoach": ("csuite", "C-Suite Coach", None, "https://csuite-coach.anvil.app"),
 }
+# a course whose subdomain is not its key (innovation.yourupskill.com); same map in client_code/catalog.py
+SUBDOMAIN = {"innovationlead": "innovation"}
 MODES = ("subdomain", "anvil")
 
 
@@ -50,7 +52,7 @@ def target(key, how=None):
         return "https://%s/" % home
     if (how or mode()) == "anvil" and anvil_url:
         return anvil_url + "/"
-    return "https://%s.%s/" % (key, DOMAIN)
+    return "https://%s.%s/" % (SUBDOMAIN.get(key, key), DOMAIN)
 
 
 def count(key, day=None):
