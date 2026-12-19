@@ -1,4 +1,4 @@
-"""The eighteen YourUpskill courses, in journey order: everyday life first, the boardroom last (the landing's journey
+"""The nineteen YourUpskill courses, in journey order: everyday life first, the boardroom last (the landing's journey
 and the course lists draw from this). Every course is free for now ("free": True); the Stripe gate comes later.
 
 Each course is its own Anvil app. Fifteen live on a yourupskill.com subdomain (https://<key>.yourupskill.com); three

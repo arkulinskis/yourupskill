@@ -85,7 +85,7 @@
 
     // ---- home: the course cards for signed-in people
     await page('#home', () => $$('.yu-course').length === 19, 'home');
-    ok($('.yu-course[href="/cafguide"]'), 'home: the eighteen courses as links through the redirect');
+    ok($('.yu-course[href="/cafguide"]'), 'home: the nineteen courses as links through the redirect');
 
     // ---- profile: change the name
     await page('#profile', () => $('.pf-grid'), 'profile');

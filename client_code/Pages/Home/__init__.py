@@ -5,7 +5,7 @@ from ... import catalog, state
 
 
 class Home(HomeTemplate):
-    """#home, for signed-in people (mostly the admin): the eighteen courses as cards, each a link through the redirect."""
+    """#home, for signed-in people (mostly the admin): the nineteen courses as cards, each a link through the redirect."""
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
