@@ -1,5 +1,5 @@
 """The nineteen YourUpskill courses, in journey order: everyday life first, the boardroom last (the landing's journey
-and the course lists draw from this). Every course is free for now ("free": True); the Stripe gate comes later.
+and the course lists draw from this). Every course is free to start ("free": True); some charge for more.
 
 Each course is its own Anvil app. Fifteen live on a yourupskill.com subdomain (https://<key>.yourupskill.com); three
 keep the domain they already had (parapeet.com, spokenmiles.com, topameal.com), and the hub lists that domain. Short
@@ -135,6 +135,6 @@ def items(track="all"):
         sub = address(c)
         head, tail = sub.split(".", 1)
         row.update(rung=str(i + 1), sub=sub, sub_head=head, sub_tail="." + tail, go="/" + key,
-                   track_name=track_name(str(c["track"])), badge="Free for now" if c["free"] else "")
+                   track_name=track_name(str(c["track"])), badge="Free to start" if c["free"] else "")
         out.append(row)
     return out

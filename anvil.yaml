@@ -429,13 +429,14 @@ db_schema:
     server: full
     title: Users
 metadata:
-  description: "Nineteen focused courses and practice apps, from leadership, strategy, sales and AI to investing, languages, singing and relationships, each at its own address."
-  logo_img: "asset:icon-512.png"
-  title: "YourUpskill: 19 practical courses, one address each"
+  description: Nineteen focused courses and practice apps, from leadership, strategy, sales and AI to investing, languages,
+    singing and relationships, each at its own address.
+  logo_img: asset:icon-512.png
+  title: 'YourUpskill: 19 practical courses, one address each'
 name: YourUpskill
 native_deps:
   head_html: |
-    <script src="_/theme/legal-kit.js?v=6e62bbdca4"></script>
+    <script src="_/theme/legal-kit.js?v=18f92b3efb"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/yourupskill.json and run seo.py, not here) -->
     <link rel="canonical" href="https://yourupskill.com/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -493,9 +494,9 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="gkv3g7j" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=8f508d76cd">
-    <link rel="stylesheet" href="_/theme/app.css?v=c15fa8ff90">
+    <link rel="stylesheet" href="_/theme/app.css?v=b53b49c0e3">
     <script src="_/theme/journey3d.js?v=746a6d4625"></script>
-    <script src="_/theme/app-kit.js?v=c02a83ca88"></script>
+    <script src="_/theme/app-kit.js?v=d4ef04796c"></script>
 package_name: YourUpskill
 runtime_options:
   client_version: '3'
