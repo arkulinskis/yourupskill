@@ -66,7 +66,109 @@ SEO = {
  ],
  "free": True,
  "site": "https://yourupskill.com",
- "updated": "2026-12-19",
+ "hub_sections": [
+  {
+   "name": "Courses",
+   "apps": [
+    [
+     "CAF Guide",
+     "https://cafguide.yourupskill.com/",
+     "An unofficial study app for the Canadian Armed Forces: active-recall flashcards on ranks, structure, training, history and acronyms, with a daily review."
+    ],
+    [
+     "C-Suite Coach",
+     "https://csuitecoach.yourupskill.com/",
+     "Executive training for the C-suite: real business cases, boardroom challenges and spaced-repetition drills. Earn C-Suite Coach Institute certificates."
+    ],
+    [
+     "AI Expert",
+     "https://aiexpert.yourupskill.com/",
+     "Free AI engineering training and certificates: RAG, agents, evals, security, LLMOps, fine-tuning and AI product systems, with drills, labs and incident files."
+    ],
+    [
+     "Product Expert",
+     "https://productexpert.yourupskill.com/",
+     "Free director of product training and certificates: strategy, experiments, metrics, pricing, the P&L, org design, executive influence and AI products."
+    ],
+    [
+     "QA Mastery",
+     "https://qamastery.yourupskill.com/",
+     "Free QA training with certificates: test automation, flaky tests, AI-assisted testing, LLM evals and red teaming, security, accessibility and QA leadership."
+    ],
+    [
+     "Master Investor",
+     "https://masterinvestor.yourupskill.com/",
+     "Free investing lessons from beginner to quant: valuing companies, DCF, data sources, risk, trading and backtesting, with reveal-the-answer cards and calculators."
+    ],
+    [
+     "Osinty",
+     "https://osinty.yourupskill.com/",
+     "Learn open-source intelligence (OSINT) the way private investigators use it: 42 lessons, realistic fictional case files, a field kit of tools and your own casebook."
+    ],
+    [
+     "Dealcraft",
+     "https://dealcraft.yourupskill.com/",
+     "Free business development course with certificates: prospecting, discovery, proposals, negotiation, contracts, partnerships, market expansion and forecasting."
+    ],
+    [
+     "Innovation Lead",
+     "https://innovation.yourupskill.com/",
+     "Free course for strategy and innovation leads, pre-sales and forward-deployed engineers: RFPs, business cases, AI hype vs impact, data, executives."
+    ],
+    [
+     "Sales Objections Trainer",
+     "https://salesobjections.yourupskill.com/",
+     "1,000 voiced B2B sales objections with model answers. Hear the buyer, record your answer, hear what works for that medium."
+    ],
+    [
+     "Marguru",
+     "https://marguru.yourupskill.com/",
+     "Describe your business and get copy-ready AI prompts for ads, Google Maps, SEO, content and reporting, in the order an ad agency would do the work."
+    ],
+    [
+     "Business Buddy",
+     "https://businessbuddy.yourupskill.com/",
+     "How to open a small business in Montréal, step by step: barber shop, bakery, café, cleaning, trades and more. Permits, taxes, costs and a personal launch plan."
+    ],
+    [
+     "MrBigStage",
+     "https://mrbigstage.yourupskill.com/",
+     "Step onto a big stage in VR, give your talk to a 3D audience and get coached on your voice: pace, pauses, fillers, pitch, volume and eye contact."
+    ],
+    [
+     "Jev Buddy",
+     "https://jevbuddy.yourupskill.com/",
+     "The friendly developer guide to Jev, the AI decision model: choice, noul and score explained with code, business examples, a playground and a cost calculator."
+    ],
+    [
+     "PowerPipes",
+     "https://powerpipes.yourupskill.com/",
+     "Free singing game: sing into your microphone, hit the notes and earn stars on a 40-stop road trip across America. Nothing is recorded."
+    ],
+    [
+     "Parapeet",
+     "https://parapeet.com/",
+     "Learn everyday French, Spanish and Italian phrases in ten moods: to your boss, a client, a sad friend, your lover. Swipe, play short lessons, keep your streak."
+    ],
+    [
+     "Spoken Miles",
+     "https://spokenmiles.com/",
+     "45-minute hands-free audio lessons for the car: hear English, say it in Spanish, French or Italian. Lifetime access, works offline. Lesson 1 free."
+    ],
+    [
+     "Topameal",
+     "https://topameal.com/",
+     "Dinner, decided. Topameal picks quick one-pan toppers for the rice, pasta and potatoes you already have, and writes your shopping list for the week."
+    ],
+    [
+     "Twoinlove",
+     "https://twoinlove.yourupskill.com/",
+     "A free relationship helper for adults 25+ in any couple: find what's knotted, take check-ups, box old hurts and grow together with small habits."
+    ]
+   ]
+  }
+ ],
+ "updated": "2026-12-23",
  "icon": "icon-512.png",
  "colors": {
   "bg": "#1D1320",
@@ -151,6 +253,8 @@ def llms_txt(o):
     pages = [[g["title"], g["path"]] for g in guides()] + list(s.get("pages") or [])
     if pages:  # more pages worth reading: [title, path]
         out += ["## Pages", ""] + ["- [%s](%s%s)" % (n, o, p) for n, p in pages] + [""]
+    for sec in s.get("hub_sections") or []:
+        out += ["## %s" % sec["name"], ""] + ["- [%s](%s): %s" % (n, u, d) for n, u, d in sec["apps"]] + [""]
     if s.get("same_as"):
         out += ["## %s elsewhere" % s["name"], ""] + ["- %s" % u for u in s["same_as"]] + [""]
     if s.get("keywords"):
@@ -322,9 +426,16 @@ Questions: <a href="mailto:arkvital@outlook.com">arkvital@outlook.com</a>. A sho
        "desc": e(s["description"]), "kw": e(", ".join(s.get("keywords", []))), "o": e(o), "icon": e(s.get("icon", "og-image.png")),
        "ld": _ld(o), "style": _style(), "title": e(s["title"]), "paras": paras, "who": who,
        "dis": ("<p>%s</p>" % e(s["disambiguation"])) if s.get("disambiguation") else "",
-       "guide_block": _guide_list(o) + "\n" if guides() else "",
+       "guide_block": (_guide_list(o) + "\n" if guides() else "") + _apps_list(),
        "feat_block": ("<h2>What you can do</h2><ul>%s</ul>" % feats) if feats else "",
        "faq_block": ("<h2>Questions</h2>%s" % faq) if faq else ""}
+
+
+def _apps_list():
+    """Hub sites only (from portfolio.json): plain links to every app of the hub, so crawlers find them without JavaScript."""
+    e = html.escape
+    return "".join("<h2>%s</h2><ul>%s</ul>\n" % (e(sec["name"]), "".join(
+        '<li><a href="%s">%s</a>: %s</li>' % (e(u), e(n), e(d)) for n, u, d in sec["apps"])) for sec in SEO.get("hub_sections") or [])
 
 
 def _guide_list(o, skip=None):
